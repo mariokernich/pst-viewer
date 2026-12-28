@@ -344,7 +344,7 @@ private fun RecentRow(file: RecentFile, missing: Boolean, onOpen: () -> Unit, on
                     }
                     if (facts.isNotEmpty()) Text(if (file.location.isEmpty()) facts else " · $facts", maxLines = 1)
                 }
-                Text(opened, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.outline)
+                Text(opened, style = MaterialTheme.typography.bodySmall)
             }
         },
         trailingContent = { ActionIcon(R.drawable.ic_close, stringResource(R.string.remove_from_list), onRemove) },

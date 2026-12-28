@@ -17,6 +17,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -143,7 +145,9 @@ fun FileBadge(name: String, modifier: Modifier = Modifier) {
                 .clip(RoundedCornerShape(bottomStart = 4.dp))
                 .background(color.copy(alpha = 0.4f)),
         )
-        Text(label.take(4), color = color, fontSize = fixedSize(9.dp), fontWeight = FontWeight.Bold, maxLines = 1, modifier = Modifier.padding(bottom = 4.dp))
+        // Lighter in the dark theme, where the plain color is hard to read.
+        val labelColor = if (MaterialTheme.colorScheme.surface.luminance() < 0.5f) lerp(color, Color.White, 0.35f) else color
+        Text(label.take(4), color = labelColor, fontSize = fixedSize(9.dp), fontWeight = FontWeight.Bold, maxLines = 1, modifier = Modifier.padding(bottom = 4.dp))
     }
 }
 
