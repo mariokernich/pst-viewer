@@ -76,6 +76,11 @@ private struct StoreCard: View {
                 }
                 .font(.caption)
                 .foregroundStyle(.secondary)
+                if let min = store.dateMin, let max = store.dateMax {
+                    Text(verbatim: "\(Formatting.shortDate(min)) – \(Formatting.shortDate(max))")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
                 if let percent = mailbox.indexPercent {
                     VStack(alignment: .leading, spacing: 3) {
                         ProgressView(value: Double(max(3, percent)), total: 100)
@@ -98,9 +103,6 @@ private struct StoreCard: View {
     private func summary(_ store: StoreInfo) -> String {
         var parts = [String(localized: "\(Int(store.itemCount)) items")]
         if store.format != .folder { parts.append(Formatting.size(store.fileSize)) }
-        if let min = store.dateMin, let max = store.dateMax {
-            parts.append("\(Formatting.shortDate(min)) – \(Formatting.shortDate(max))")
-        }
         return parts.joined(separator: " · ")
     }
 }

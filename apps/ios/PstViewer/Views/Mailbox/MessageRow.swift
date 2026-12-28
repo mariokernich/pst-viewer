@@ -11,6 +11,11 @@ struct MessageRow: View {
     var showsRecipients = false
 
     @ScaledMetric(relativeTo: .body) private var avatarSize: CGFloat = 38
+    @ScaledMetric(relativeTo: .body) private var lineHeight: CGFloat = 22
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    /// The largest text sizes need the full width: no avatar, the date on its own line.
+    private var isLarge: Bool { typeSize.isAccessibilitySize }
 
     private var isUnread: Bool {
         !summary.isRead && (summary.kind == .mail || summary.kind == .meeting)
@@ -21,20 +26,25 @@ struct MessageRow: View {
             Circle()
                 .fill(isUnread ? AnyShapeStyle(.tint) : AnyShapeStyle(.clear))
                 .frame(width: 9, height: 9)
-                .padding(.top, avatarSize / 2 - 4.5)
+                .padding(.top, (isLarge ? lineHeight : avatarSize) / 2 - 4.5)
                 .accessibilityLabel(Text("Unread"))
                 .accessibilityHidden(!isUnread)
-            if showsRecipients, !summary.toLine.isEmpty {
+            if isLarge {
+                EmptyView()
+            } else if showsRecipients, !summary.toLine.isEmpty {
                 AvatarView(name: summary.toLine, email: "", size: avatarSize)
             } else {
                 AvatarView(name: summary.fromName, email: summary.fromEmail, size: avatarSize)
             }
             VStack(alignment: .leading, spacing: 2) {
-                HStack(alignment: .firstTextBaseline, spacing: 6) {
+                let heading = isLarge
+                    ? AnyLayout(VStackLayout(alignment: .leading, spacing: 2))
+                    : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: 6))
+                heading {
                     person
                         .font(.body.weight(isUnread ? .bold : .semibold))
-                        .lineLimit(1)
-                    Spacer(minLength: 4)
+                        .lineLimit(isLarge ? 2 : 1)
+                    if !isLarge { Spacer(minLength: 4) }
                     Text(verbatim: Formatting.listDate(summary.date))
                         .font(.footnote)
                         .foregroundStyle(.secondary)
@@ -49,7 +59,7 @@ struct MessageRow: View {
                     }
                     subject
                         .font(.subheadline.weight(isUnread ? .semibold : .regular))
-                        .lineLimit(1)
+                        .lineLimit(isLarge ? 3 : 1)
                     Spacer(minLength: 0)
                     if let folderName {
                         Text(verbatim: folderName)

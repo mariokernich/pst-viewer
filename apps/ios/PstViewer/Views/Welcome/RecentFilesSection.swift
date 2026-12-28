@@ -145,7 +145,7 @@ private struct RecentFileRow: View {
                         .lineLimit(1)
                     Text("opened \(Formatting.relative(file.lastOpened))")
                         .font(.caption)
-                        .foregroundStyle(.tertiary)
+                        .foregroundStyle(.secondary)
                 }
             }
             .opacity(isMissing ? 0.55 : 1)

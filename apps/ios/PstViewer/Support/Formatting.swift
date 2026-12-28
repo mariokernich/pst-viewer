@@ -74,7 +74,11 @@ enum Formatting {
             return "\(date(start)) – \(date(last))"
         }
         guard let end, end != 0 else { return fullDate(start) }
-        if sameDay(start, end) { return "\(fullDate(start)) – \(time(end))" }
+        if sameDay(start, end) {
+            // Not "um 10:00 – 11:00": the long format puts "um"/"at" before a single time only.
+            let day = Date(epochMillis: start).formatted(.dateTime.weekday(.wide).day().month(.wide).year())
+            return "\(day), \(time(start))\u{00a0}– \(time(end))"
+        }
         return "\(fullDate(start)) – \(fullDate(end))"
     }
 

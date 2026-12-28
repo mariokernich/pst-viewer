@@ -244,6 +244,7 @@ private struct NoPreviewView: View {
                     ShareLink(item: transfer, preview: SharePreview(file.fileName)) {
                         Label("Share…", systemImage: "square.and.arrow.up")
                     }
+                    .foregroundStyle(Color(.systemBackground))
                     .buttonStyle(.borderedProminent)
                     Button("Save As…", systemImage: "square.and.arrow.down", action: save)
                         .buttonStyle(.bordered)

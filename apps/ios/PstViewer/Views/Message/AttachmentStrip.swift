@@ -31,7 +31,7 @@ struct AttachmentStrip: View {
                         }
                     }
                 }
-                .padding(.horizontal, 16)
+                .padding(.horizontal, 20)
             }
             .modifier(SaveFiles(items: $saving))
         }

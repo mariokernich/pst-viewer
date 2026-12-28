@@ -103,7 +103,7 @@ private struct PaperStyle: ViewModifier {
             content
                 .clipShape(.rect(cornerRadius: 14, style: .continuous))
                 .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).strokeBorder(Color(.separator).opacity(0.6), lineWidth: 0.5))
-                .padding(.horizontal, 12)
+                .padding(.horizontal, 20)
         } else {
             content
         }
@@ -125,10 +125,9 @@ private struct RemoteImagesBanner: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
             Button("Load Images", action: allow)
                 .buttonStyle(.bordered)
-                .controlSize(.small)
         }
         .padding(12)
         .background(Color(.secondarySystemBackground), in: .rect(cornerRadius: 12, style: .continuous))
-        .padding(.horizontal, 12)
+        .padding(.horizontal, 20)
     }
 }

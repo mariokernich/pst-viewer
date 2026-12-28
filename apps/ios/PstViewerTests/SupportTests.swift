@@ -59,6 +59,8 @@ struct FormattingTests {
         let nextDay = try #require(calendar.date(byAdding: .day, value: 1, to: dayStart))
         // An all-day event ends at midnight of the next day: one date only.
         #expect(Formatting.range(start: dayStart.epochMillis, end: nextDay.epochMillis, allDay: true) == Formatting.date(dayStart))
+        let ten = dayStart.addingTimeInterval(36_000).epochMillis, eleven = dayStart.addingTimeInterval(39_600).epochMillis
+        #expect(Formatting.range(start: ten, end: eleven, allDay: false).hasSuffix(", \(Formatting.time(ten))\u{00a0}– \(Formatting.time(eleven))"))
     }
 }
 

@@ -1,8 +1,8 @@
 import PstViewerCore
 import SwiftUI
 
-/// Folders, message list and reading view: three columns on the iPad, a
-/// navigation stack on the iPhone.
+/// Folders, message list and reading view: up to three columns on the iPad and
+/// the open iPhone Duo, a navigation stack on other iPhones.
 struct MailboxView: View {
     @Bindable var mailbox: MailboxModel
     @State private var columnVisibility = MailboxView.initialColumns
@@ -31,9 +31,7 @@ struct MailboxView: View {
             SearchSyntaxView()
                 .environment(mailbox)
         }
-        #if DEBUG
-        .modifier(DemoColumns(visibility: $columnVisibility))
-        #endif
+        .navigationSplitViewStyle(.balanced)
     }
 }
 
@@ -50,21 +48,8 @@ extension MailboxView {
         #if DEBUG
         if DemoDriver.showsAllColumns { return .all }
         #endif
-        return .automatic
+        // Not `.automatic`: on an open iPhone Duo and an iPad in portrait it hides
+        // the list and starts with an empty reading view.
+        return .doubleColumn
     }
 }
-
-#if DEBUG
-/// Shows all three columns side by side for screenshots (`-demoColumns all`).
-private struct DemoColumns: ViewModifier {
-    @Binding var visibility: NavigationSplitViewVisibility
-
-    func body(content: Content) -> some View {
-        if DemoDriver.showsAllColumns {
-            content.navigationSplitViewStyle(.balanced)
-        } else {
-            content
-        }
-    }
-}
-#endif

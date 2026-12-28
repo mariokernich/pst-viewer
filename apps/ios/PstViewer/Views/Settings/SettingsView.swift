@@ -34,6 +34,14 @@ struct SettingsView: View {
                     Text("PST Viewer is available in German and English. Choose the language in the Settings app.")
                 }
 
+                Section {
+                    Button(role: .destructive) { model.recents.clear() } label: {
+                        SettingsLabel("Clear Recent Files", symbol: "trash", color: .red)
+                            .foregroundStyle(model.recents.files.isEmpty ? Color.secondary : Color.red)
+                    }
+                    .disabled(model.recents.files.isEmpty)
+                }
+
                 Section("Help & Feedback") {
                     LinkRow("Website & Help", symbol: "safari", color: .green, url: Links.website)
                     LinkRow("Source Code on GitHub", symbol: "chevron.left.forwardslash.chevron.right", color: Color(white: 0.3), url: Links.sourceCode)
@@ -48,11 +56,6 @@ struct SettingsView: View {
                     NavigationLink { LicensesView() } label: {
                         SettingsLabel("Open-Source Licences", symbol: "doc.text", color: .gray)
                     }
-                    Button(role: .destructive) { model.recents.clear() } label: {
-                        SettingsLabel("Clear Recent Files", symbol: "trash", color: .red)
-                            .foregroundStyle(model.recents.files.isEmpty ? Color.secondary : Color.red)
-                    }
-                    .disabled(model.recents.files.isEmpty)
                 } header: {
                     Text("About")
                 } footer: {
@@ -160,9 +163,12 @@ private struct LinkRow: View {
 /// "Display & Brightness" in the Settings app.
 private struct AppearancePicker: View {
     @Binding var selection: Appearance
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
-        HStack(spacing: 0) {
+        // The largest text sizes do not fit into three columns.
+        let layout = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(spacing: 24)) : AnyLayout(HStackLayout(alignment: .top, spacing: 0))
+        layout {
             ForEach(Appearance.allCases) { option in
                 Button {
                     withAnimation(.snappy) { selection = option }
