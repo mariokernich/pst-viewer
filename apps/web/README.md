@@ -43,12 +43,10 @@ src/app/            routes ([locale] pages, docs, legal pages, root redirect, OG
 src/content/        all copy: landing page, docs and legal pages per language
 src/components/     landing sections, downloads, layout, docs shell, screenshots, theme
 src/lib/            i18n, route registry (localized slugs), site config (GitHub links, downloads, stores), metadata helpers
-scripts/            copy-screenshots.mjs
+scripts/            copy-screenshots.mjs, check-layout.mjs (see docs/ui-testing.md)
 ```
 
 ## Notes
 
 - GitHub Pages cannot set custom HTTP headers (no CSP, `X-Frame-Options` etc.), and `robots.txt` is only honoured at the domain root, so `/pst-viewer/robots.txt` is informational; submit the sitemap in Google Search Console instead.
-- **Stores:** `src/lib/site.ts` – the four store entries are marked unavailable ("coming soon"). Set `available: true` and the URL once an app is listed, and replace the generic store buttons with the official badges.
-- **Legal pages:** `src/content/legal.tsx` contains visible TODO markers (address, contact, VAT ID, legal basis and retention of the GitHub Pages logs). Have them reviewed legally.
-- **JSON-LD:** add iOS/iPadOS to `operatingSystem` when the iPhone & iPad app is released.
+- **Stores:** `src/lib/site.ts` – the Microsoft Store entry is marked unavailable ("coming soon"). Set `available: true` and the URL once an app is listed, and replace the generic store buttons with the official badges.

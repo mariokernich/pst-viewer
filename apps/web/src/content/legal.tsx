@@ -28,7 +28,7 @@ const owner = {
   phone: '+49 1511 0573779',
 }
 
-const lastUpdated = { de: 'Oktober 2026', en: 'October 2026' }
+const lastUpdated = { de: 'Dezember 2026', en: 'December 2026' }
 
 function Address({ country }: { country: string }) {
   return (
@@ -148,8 +148,11 @@ const legalDe: Record<LegalId, LegalPage> = {
           jeweiligen Store aktualisiert.
         </p>
         <p>
-          Laden Sie die App künftig über einen Store herunter (Mac App Store, Microsoft Store, App Store, Google Play),
-          gelten für den Download die Datenschutzbestimmungen des jeweiligen Store-Betreibers.
+          Laden Sie die App über einen Store herunter (Mac App Store, App Store, Google Play), gelten für den Download die
+          Datenschutzbestimmungen des jeweiligen Store-Betreibers. Die Apps für iPhone, iPad und Android bitten nach
+          einiger Nutzung um eine Bewertung. Den Dialog zeigt der Store; geben Sie dort eine Bewertung ab, verarbeitet sie
+          der Store-Betreiber. Die App erfährt nicht, ob und wie Sie bewertet haben. Wann sie fragt, entscheidet sie
+          anhand von Zählern, die nur auf Ihrem Gerät gespeichert sind.
         </p>
         <h2>9. Ihre Rechte</h2>
         <p>
@@ -262,8 +265,10 @@ const legalEn: Record<LegalId, LegalPage> = {
           app’s menu (“Check for Updates Automatically”). The store versions are updated by the respective store.
         </p>
         <p>
-          If you download the app from a store in the future (Mac App Store, Microsoft Store, App Store, Google Play),
-          the privacy policy of the respective store operator applies to that download.
+          If you download the app from a store (Mac App Store, App Store, Google Play), the privacy policy of the respective
+          store operator applies to that download. After some use, the apps for iPhone, iPad and Android ask for a rating.
+          The store shows the dialog; if you leave a rating there, the store operator processes it. The app does not learn
+          whether or how you rated it. It decides when to ask based on counters that are stored only on your device.
         </p>
         <h2>9. Your rights</h2>
         <p>

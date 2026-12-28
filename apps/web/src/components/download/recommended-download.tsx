@@ -33,8 +33,8 @@ export function RecommendedDownload({ labels }: { labels: RecommendedDownloadLab
           <p className="mt-1 text-lg font-semibold tracking-tight text-foreground">
             {labels.platformNames[target.platform]} · {item.label}
           </p>
-          <p className="mt-0.5 truncate text-sm text-muted">
-            {item.detail} · <span className="font-mono text-[13px]">{target.file}</span>
+          <p className="mt-0.5 text-sm text-muted">
+            {item.detail} · <span className="font-mono text-[13px] [overflow-wrap:anywhere]">{target.file}</span>
           </p>
         </div>
         <a href={target.url} className={buttonClassName('primary', 'lg')}>

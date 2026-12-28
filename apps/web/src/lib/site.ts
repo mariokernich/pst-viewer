@@ -116,8 +116,8 @@ export const stores: Record<StoreId, Store> = {
     id: 'macAppStore',
     platform: 'mac',
     name: 'Mac App Store',
-    // TODO: set to true once Apple has approved the Mac version (in review since 2026-10-08).
-    available: false,
+    // Live since October 2026.
+    available: true,
     // Same App Store record for iPhone, iPad and Mac.
     url: 'https://apps.apple.com/app/id6820516765',
   },
@@ -142,9 +142,9 @@ export const stores: Record<StoreId, Store> = {
     id: 'googlePlay',
     platform: 'android',
     name: 'Google Play',
-    // TODO: set to true and add the product URL once the Android app is listed.
-    available: false,
-    url: '#',
+    // Live since October 2026.
+    available: true,
+    url: 'https://play.google.com/store/apps/details?id=de.kernich.pstviewer',
   },
 }
 

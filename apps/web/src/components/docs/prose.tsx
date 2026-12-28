@@ -94,7 +94,7 @@ export function DownloadTable({ locale }: { locale: Locale }) {
   const labels = tableLabels[locale]
   const t = common[locale].download
   return (
-    <div className="table-wrap">
+    <div className="table-wrap table-stack">
       <table>
         <thead>
           <tr>
@@ -113,7 +113,7 @@ export function DownloadTable({ locale }: { locale: Locale }) {
                   <span className="block text-sm text-muted">{t.items[id].detail}</span>
                 </td>
                 <td>
-                  <a href={downloads[id].url} className="break-all">
+                  <a href={downloads[id].url}>
                     {downloads[id].file}
                   </a>
                 </td>

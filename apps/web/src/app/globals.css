@@ -12,7 +12,7 @@
   --background-subtle: #f5f5f7;
   --foreground: #1d1d1f;
   --muted: #5c5c66;
-  --subtle: #86868b;
+  --subtle: #6e6e76;
   --card: #ffffff;
   --card-muted: #f5f5f7;
   --line: rgb(0 0 0 / 0.08);
@@ -39,7 +39,7 @@
   --background-subtle: #111114;
   --foreground: #f5f5f7;
   --muted: #a1a1aa;
-  --subtle: #6e6e76;
+  --subtle: #8e8e96;
   --card: #151518;
   --card-muted: #1c1c20;
   --line: rgb(255 255 255 / 0.09);
@@ -244,7 +244,7 @@
     line-height: 1.4;
   }
 
-  /* Command lines: scroll horizontally instead of breaking the layout on small screens. */
+  /* Command lines wrap at spaces on small screens, so that nothing is hidden. */
   .doc-prose :where(pre) {
     margin-block: 1rem;
     overflow-x: auto;
@@ -260,7 +260,8 @@
     border-radius: 0;
     background: none;
     padding: 0;
-    white-space: pre;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
   }
 
   .doc-prose :where(strong) {
@@ -337,6 +338,36 @@
     border-top: 1px solid var(--line);
     padding: 0.65rem 1rem;
     vertical-align: top;
+  }
+
+  /* On phones, the three columns become one: long file names need the full width. */
+  @media (max-width: 639px) {
+    .doc-prose .table-stack :where(table, tbody, tr, td) {
+      display: block;
+    }
+
+    .doc-prose .table-stack thead {
+      display: none;
+    }
+
+    .doc-prose .table-stack tr {
+      padding: 0.75rem 1rem;
+    }
+
+    .doc-prose .table-stack tr + tr {
+      border-top: 1px solid var(--line);
+    }
+
+    .doc-prose .table-stack td {
+      border: 0;
+      padding: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .doc-prose .table-stack td:first-child {
+      color: var(--foreground);
+      font-weight: 600;
+    }
   }
 
   /* Multi-token examples may wrap at spaces inside tables; single tokens stay intact. */

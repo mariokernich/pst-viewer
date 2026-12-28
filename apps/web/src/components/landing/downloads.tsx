@@ -147,7 +147,7 @@ export function Downloads({ locale }: { locale: Locale }) {
           <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {storeOrder.map((storeId) => (
               <li key={storeId}>
-                <StoreButton storeId={storeId} locale={locale} className="w-full" />
+                <StoreButton storeId={storeId} locale={locale} className="w-full max-sm:justify-center" />
               </li>
             ))}
           </ul>

@@ -58,14 +58,14 @@ export function Platforms({ locale }: { locale: Locale }) {
               <CardHeader icon={Laptop} title={t.items.desktop.title} badge={<Badge available>{t.badgeAvailable}</Badge>} />
               <p className="mt-3 leading-relaxed text-muted">{t.items.desktop.text}</p>
               <div className="mt-6 flex flex-wrap items-center gap-3">
-                <AppLink href={sectionPath(locale, 'download')} className={buttonClassName('primary', 'md')}>
+                <AppLink href={sectionPath(locale, 'download')} className={buttonClassName('primary', 'md', 'max-sm:w-full')}>
                   <ArrowDownToLine className="size-4" aria-hidden="true" />
                   {t.downloadsLink}
                 </AppLink>
               </div>
               <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:mt-auto lg:pt-8">
-                <StoreButton storeId="macAppStore" locale={locale} className="w-full" />
-                <StoreButton storeId="microsoftStore" locale={locale} className="w-full" />
+                <StoreButton storeId="macAppStore" locale={locale} className="w-full max-sm:justify-center" />
+                <StoreButton storeId="microsoftStore" locale={locale} className="w-full max-sm:justify-center" />
               </div>
             </div>
             {/* Window, cropped at the right and bottom edge of the card */}
@@ -91,7 +91,7 @@ export function Platforms({ locale }: { locale: Locale }) {
               />
               <p className="mt-3 leading-relaxed text-muted">{t.items.ios.text}</p>
               <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
-                <StoreButton storeId="appStore" locale={locale} />
+                <StoreButton storeId="appStore" locale={locale} className="max-sm:w-full max-sm:justify-center" />
                 <a
                   href={github.iosSource}
                   className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:underline"
@@ -124,11 +124,11 @@ export function Platforms({ locale }: { locale: Locale }) {
               <CardHeader icon={Smartphone} title={t.items.android.title} badge={<Badge available>{t.badgeAndroid}</Badge>} />
               <p className="mt-3 leading-relaxed text-muted">{t.items.android.text}</p>
               <div className="mt-6 flex flex-wrap items-center gap-3">
-                <a href={downloads.android.url} className={buttonClassName('secondary', 'md', 'h-14 rounded-2xl')}>
+                <a href={downloads.android.url} className={buttonClassName('secondary', 'md', 'h-14 rounded-2xl max-sm:w-full')}>
                   <ArrowDownToLine className="size-4" aria-hidden="true" />
                   {c.download.ctaFor.android}
                 </a>
-                <StoreButton storeId="googlePlay" locale={locale} />
+                <StoreButton storeId="googlePlay" locale={locale} className="max-sm:w-full max-sm:justify-center" />
               </div>
             </div>
             <div className="relative mt-auto h-56 overflow-hidden bg-gradient-to-b from-transparent to-accent-soft sm:h-72">

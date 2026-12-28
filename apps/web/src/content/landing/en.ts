@@ -179,15 +179,15 @@ export const landingEn: LandingContent = {
     eyebrow: 'Platforms',
     title: 'One viewer for all your devices.',
     subtitle:
-      'The desktop app runs on Mac, Windows and Linux, the Android app comes as an APK – all free from GitHub. The iPhone and iPad app is free in the App Store.',
+      'On Mac, Windows and Linux, on iPhone, iPad and Android – free everywhere, from the store or straight from GitHub.',
     badgeAvailable: 'Download now',
-    badgeAndroid: 'APK available',
+    badgeAndroid: 'On Google Play',
     badgeIos: 'In the App Store',
     downloadsLink: 'Go to downloads',
     items: {
       desktop: {
         title: 'Mac, Windows & Linux',
-        text: 'The desktop app for macOS (Apple Silicon and Intel), Windows (x64 and ARM64) and Linux (AppImage and .deb) – straight from GitHub. The Mac App Store and Microsoft Store will follow as an additional, equally free option.',
+        text: 'The desktop app for macOS (Apple Silicon and Intel), Windows (x64 and ARM64) and Linux (AppImage and .deb) – straight from GitHub. For the Mac, it is also free in the Mac App Store; the Microsoft Store will follow.',
       },
       ios: {
         title: 'iPhone & iPad',
@@ -196,7 +196,7 @@ export const landingEn: LandingContent = {
       },
       android: {
         title: 'Android',
-        text: 'The same features for phones and tablets – available now as an APK from GitHub, later on Google Play as well.',
+        text: 'The same features for phones and tablets – free on Google Play or as an APK from GitHub.',
       },
     },
   },
@@ -272,8 +272,8 @@ export const landingEn: LandingContent = {
       { platform: 'Windows', text: 'In the SmartScreen dialog, choose “More info” → “Run anyway”.' },
     ],
     unsignedLink: 'Installation guide',
-    storesTitle: 'Coming to the stores',
-    storesText: 'In addition to GitHub, PST Viewer is coming to the app stores – free there, too.',
+    storesTitle: 'Also in the stores',
+    storesText: 'PST Viewer is also free in the app stores, with updates through the store. The Microsoft Store is next.',
   },
   faq: {
     eyebrow: 'FAQ',
@@ -336,7 +336,7 @@ export const landingEn: LandingContent = {
       {
         question: 'Is PST Viewer available for iPhone, iPad and Android?',
         answer:
-          'The Android app is available now as an APK on GitHub, with Google Play to follow. The iPhone and iPad app is free in the App Store. Both offer the same features as the desktop app.',
+          'Yes. The Android app is free on Google Play or as an APK on GitHub, and the iPhone and iPad app is free in the App Store. Both offer the same features as the desktop app.',
       },
     ],
     more: 'You’ll find more answers in the documentation.',

@@ -36,7 +36,7 @@ export default async function LegalPage({ params }: PageProps<'/[locale]/[legal]
 
   return (
     <div className="mx-auto max-w-3xl px-4 pt-12 pb-24 sm:px-6 lg:pt-16">
-      <h1 className="text-4xl font-semibold tracking-[-0.03em] text-balance text-foreground sm:text-5xl">{page.title}</h1>
+      <h1 className="text-[clamp(1.75rem,9vw,2.25rem)] font-semibold tracking-[-0.03em] text-balance text-foreground sm:text-5xl">{page.title}</h1>
       <div className="doc-prose mt-8">{page.body}</div>
     </div>
   )

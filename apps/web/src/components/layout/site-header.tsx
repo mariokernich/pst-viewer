@@ -9,6 +9,7 @@ import { pathFor, sectionPath } from '@/lib/routes'
 import { github } from '@/lib/site'
 import { LanguageToggle } from './language-switcher'
 import { MobileNav, type NavItem } from './mobile-nav'
+import { NavLink } from './nav-link'
 
 export function SiteHeader({ locale }: { locale: Locale }) {
   const t = common[locale]
@@ -39,12 +40,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
           <ul className="flex items-center gap-0.5 xl:gap-1">
             {items.map((item) => (
               <li key={item.href}>
-                <AppLink
-                  href={item.href}
-                  className="inline-flex h-9 items-center whitespace-nowrap rounded-full px-2.5 text-sm font-medium text-muted xl:px-3.5 transition-colors hover:bg-card-muted hover:text-foreground"
-                >
-                  {item.label}
-                </AppLink>
+                <NavLink href={item.href}>{item.label}</NavLink>
               </li>
             ))}
           </ul>

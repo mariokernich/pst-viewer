@@ -38,7 +38,7 @@ export function DownloadCta({
       {target ? (
         <>
           <span>{labels.ctaFor[target.platform]}</span>
-          <span className={cn('font-normal opacity-80', detailClassName)}>· {labels.items[target.id].label}</span>
+          <span className={cn('font-normal opacity-80 max-[440px]:hidden', detailClassName)}>· {labels.items[target.id].label}</span>
         </>
       ) : (
         <span>{labels.cta}</span>
