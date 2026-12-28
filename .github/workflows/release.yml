@@ -173,7 +173,7 @@ jobs:
         run: |
           echo "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/release.jks"
           export PST_VIEWER_KEYSTORE="$RUNNER_TEMP/release.jks"
-          ./gradlew testReleaseUnitTest assembleRelease bundleRelease
+          ./gradlew testDebugUnitTest assembleRelease bundleRelease
           rm "$PST_VIEWER_KEYSTORE"
           cp app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/PST-Viewer-android.apk"
           cp app/build/outputs/bundle/release/app-release.aab "$RUNNER_TEMP/PST-Viewer-android.aab"
