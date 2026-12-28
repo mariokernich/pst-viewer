@@ -103,7 +103,8 @@ enum Formatting {
         }
         let fraction = unit == 0 || value >= 100 ? 0 : 1
         return Measurement(value: value, unit: sizeUnits[unit])
-            .formatted(.measurement(width: .abbreviated, usage: .asProvided, numberFormatStyle: .number.precision(.fractionLength(0...fraction))))
+            // Written out for bytes: "796 bytes", where the short form is "796 byte" in English.
+            .formatted(.measurement(width: unit == 0 ? .wide : .abbreviated, usage: .asProvided, numberFormatStyle: .number.precision(.fractionLength(0...fraction))))
             // Number and unit stay on one line.
             .replacingOccurrences(of: " ", with: "\u{00a0}")
     }
