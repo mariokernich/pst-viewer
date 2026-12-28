@@ -1,6 +1,7 @@
 package de.kernich.pstviewer.ui.settings
 
 import android.os.Build
+import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
@@ -35,6 +36,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -46,6 +48,7 @@ import de.kernich.pstviewer.R
 import de.kernich.pstviewer.core.coreVersion
 import de.kernich.pstviewer.data.AppLanguage
 import de.kernich.pstviewer.data.AppSettings
+import de.kernich.pstviewer.data.Links
 import de.kernich.pstviewer.data.ThemeMode
 import de.kernich.pstviewer.ui.components.ActionIcon
 import de.kernich.pstviewer.ui.components.readableWidth
@@ -59,6 +62,7 @@ fun SettingsScreen(
     onClearRecentFiles: () -> Unit,
     onOpenLicenses: () -> Unit,
     onOpenSearchHelp: () -> Unit,
+    onOpenLink: (String) -> Unit,
     onBack: () -> Unit,
 ) {
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior(rememberTopAppBarState())
@@ -121,6 +125,16 @@ fun SettingsScreen(
                     modifier = Modifier.clickable(enabled = hasRecentFiles, onClick = onClearRecentFiles),
                 )
             }
+            section(R.string.help_feedback)
+            item {
+                val context = LocalContext.current
+                Column {
+                    LinkRow(R.string.website_help, R.drawable.ic_help) { onOpenLink(Links.website(context)) }
+                    LinkRow(R.string.source_code, R.drawable.ic_code) { onOpenLink(Links.SOURCE_CODE) }
+                    LinkRow(R.string.report_problem, R.drawable.ic_report) { onOpenLink(Links.REPORT_PROBLEM) }
+                    LinkRow(R.string.rate_app, R.drawable.ic_star) { onOpenLink(Links.STORE) }
+                }
+            }
             section(R.string.about)
             item {
                 ListItem(
@@ -133,7 +147,7 @@ fun SettingsScreen(
                 ListItem(
                     headlineContent = { Text(stringResource(R.string.core_version)) },
                     supportingContent = { Text(remember { coreVersion() }) },
-                    leadingContent = { Icon(painterResource(R.drawable.ic_code), contentDescription = null) },
+                    leadingContent = { Icon(painterResource(R.drawable.ic_archive), contentDescription = null) },
                 )
             }
             item {
@@ -146,7 +160,7 @@ fun SettingsScreen(
             item {
                 ListItem(
                     headlineContent = { Text(stringResource(R.string.search_syntax)) },
-                    leadingContent = { Icon(painterResource(R.drawable.ic_help), contentDescription = null) },
+                    leadingContent = { Icon(painterResource(R.drawable.ic_manage_search), contentDescription = null) },
                     modifier = Modifier.clickable(onClick = onOpenSearchHelp),
                 )
             }
@@ -173,6 +187,17 @@ private fun LazyListScope.section(@StringRes title: Int) {
                 .semantics { heading() },
         )
     }
+}
+
+/** A row that opens a page outside the app. */
+@Composable
+private fun LinkRow(@StringRes title: Int, @DrawableRes icon: Int, onClick: () -> Unit) {
+    ListItem(
+        headlineContent = { Text(stringResource(title)) },
+        leadingContent = { Icon(painterResource(icon), contentDescription = null) },
+        trailingContent = { Icon(painterResource(R.drawable.ic_open_in_new), contentDescription = null) },
+        modifier = Modifier.clickable(onClick = onClick),
+    )
 }
 
 @Composable

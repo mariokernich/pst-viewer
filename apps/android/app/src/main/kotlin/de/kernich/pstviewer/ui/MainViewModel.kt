@@ -25,6 +25,7 @@ import de.kernich.pstviewer.core.MessageRef
 import de.kernich.pstviewer.core.OpenProgress
 import de.kernich.pstviewer.data.ArchiveSource
 import de.kernich.pstviewer.data.ErrorCode
+import de.kernich.pstviewer.data.Links
 import de.kernich.pstviewer.data.OpenArchive
 import de.kernich.pstviewer.data.ProgressRelay
 import de.kernich.pstviewer.data.describeLocation
@@ -183,6 +184,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                 if (remember) {
                     container.recentFiles.add(source, describeLocation(getApplication(), source), opened.info.value.store.itemCount.toInt())
                 }
+                container.reviewPrompt.archiveOpened()
                 backStack.add(Route.Mailbox(opened.id))
             } catch (e: CancellationException) {
                 throw e
@@ -233,6 +235,9 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         sharedCopies.clear()
         if (backStack.size > 1) backStack.removeRange(1, backStack.size)
     }
+
+    /** Opens a page of the project in the browser or in Google Play. */
+    fun openLink(url: String) = send(UiEffect.Launch(Links.view(url)))
 
     // Navigation
 

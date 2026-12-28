@@ -3,6 +3,7 @@ package de.kernich.pstviewer
 import android.app.Application
 import de.kernich.pstviewer.data.AppSettings
 import de.kernich.pstviewer.data.RecentFiles
+import de.kernich.pstviewer.data.ReviewPrompt
 import de.kernich.pstviewer.data.TempFiles
 import de.kernich.pstviewer.data.export.DocumentRenderer
 import kotlinx.coroutines.CoroutineScope
@@ -16,6 +17,7 @@ class AppContainer(app: Application) {
     val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     val settings = AppSettings(app)
     val recentFiles = RecentFiles(app)
+    val reviewPrompt = ReviewPrompt(app)
     val tempFiles = TempFiles(app)
     val renderer = DocumentRenderer(app)
 }

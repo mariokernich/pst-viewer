@@ -150,6 +150,8 @@ export function buildMenu(recent: RecentFile[], handlers: MenuHandlers): void {
         { label: s.website, click: () => void shell.openExternal(links.website(uiLocale())) },
         { label: s.sourceCode, click: () => void shell.openExternal(links.sourceCode) },
         { label: s.reportProblem, click: () => void shell.openExternal(links.reportProblem) },
+        // Only copies from the store can be rated there. Apple allows no rating dialogs of our own.
+        ...(process.mas ? [{ label: s.rateApp, click: () => void shell.openExternal(links.macAppStoreReview) } satisfies MenuItemConstructorOptions] : []),
         ...(isMac || updateItems.length === 0 ? [] : [{ type: 'separator' } satisfies MenuItemConstructorOptions, ...updateItems])
       ]
     }

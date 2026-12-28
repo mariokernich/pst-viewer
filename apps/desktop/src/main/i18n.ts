@@ -65,7 +65,8 @@ const de = {
   updateFailedDetail: 'GitHub ist gerade nicht erreichbar. Bitte versuchen Sie es später noch einmal.',
   website: 'Webseite und Hilfe',
   sourceCode: 'Quellcode auf GitHub',
-  reportProblem: 'Problem melden'
+  reportProblem: 'Problem melden',
+  rateApp: 'PST Viewer im App Store bewerten …'
 }
 
 type Strings = typeof de
@@ -133,7 +134,8 @@ const en: Strings = {
   updateFailedDetail: 'GitHub can’t be reached right now. Try again later.',
   website: 'Website and Help',
   sourceCode: 'Source Code on GitHub',
-  reportProblem: 'Report a Problem'
+  reportProblem: 'Report a Problem',
+  rateApp: 'Rate PST Viewer in the App Store…'
 }
 
 function systemLocale(): string {

@@ -67,6 +67,45 @@ struct RecentFilesTests {
     }
 }
 
+@MainActor
+struct ReviewPromptTests {
+    @Test func asksOncePerVersionAfterSeveralArchivesAndDays() throws {
+        let suite = "ReviewPromptTests-\(UUID().uuidString)"
+        let defaults = try #require(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let start = Date(timeIntervalSince1970: 1_800_000_000)
+        func isDue(day: Double, version: String = "1.1.0") -> Bool {
+            ReviewPrompt.isDue(now: start.addingTimeInterval(day * 86_400), defaults: defaults, version: version)
+        }
+
+        #expect(!isDue(day: 0))
+        for _ in 1..<ReviewPrompt.requiredArchives { ReviewPrompt.archiveDidOpen(defaults: defaults) }
+        // Long enough, but one archive short.
+        #expect(!isDue(day: 10))
+        ReviewPrompt.archiveDidOpen(defaults: defaults)
+        // Enough archives, but too early.
+        #expect(!isDue(day: 2.9))
+        #expect(isDue(day: 3))
+
+        ReviewPrompt.didAsk(defaults: defaults, version: "1.1.0")
+        #expect(!isDue(day: 30))
+        #expect(isDue(day: 30, version: "1.2.0"))
+    }
+
+    @Test func onlyTheUndisturbedStartScreenIsIdle() {
+        let model = AppModel()
+        #expect(model.isIdleOnWelcome)
+        model.showsSettings = true
+        #expect(!model.isIdleOnWelcome)
+        model.showsSettings = false
+        model.importKind = .file
+        #expect(!model.isIdleOnWelcome)
+        model.importKind = nil
+        model.openFailure = .init(message: "", path: "", missingRecent: nil)
+        #expect(!model.isIdleOnWelcome)
+    }
+}
+
 extension StoreInfo {
     static func sample(itemCount: UInt32) -> StoreInfo {
         StoreInfo(

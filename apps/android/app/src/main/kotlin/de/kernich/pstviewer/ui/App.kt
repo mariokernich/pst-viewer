@@ -42,6 +42,7 @@ import de.kernich.pstviewer.ui.search.SearchHelpScreen
 import de.kernich.pstviewer.ui.settings.LicensesScreen
 import de.kernich.pstviewer.ui.settings.SettingsScreen
 import de.kernich.pstviewer.ui.theme.PstViewerTheme
+import de.kernich.pstviewer.ui.welcome.ReviewRequest
 import de.kernich.pstviewer.ui.welcome.WelcomeScreen
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
@@ -82,6 +83,7 @@ private fun Screens(main: MainViewModel, container: AppContainer) {
         entryProvider = entryProvider {
             entry<Route.Welcome> {
                 WelcomeScreen(main, onOpenSettings = { main.navigate(Route.Settings) })
+                ReviewRequest(container.reviewPrompt, isIdle = main.openState == OpenState.Idle)
             }
             entry<Route.Mailbox> { route ->
                 val archive = main.archive?.takeIf { it.id == route.archive } ?: return@entry
@@ -99,6 +101,7 @@ private fun Screens(main: MainViewModel, container: AppContainer) {
                     },
                     onOpenLicenses = { main.navigate(Route.Licenses) },
                     onOpenSearchHelp = { main.navigate(Route.SearchHelp) },
+                    onOpenLink = main::openLink,
                     onBack = main::navigateBack,
                 )
             }

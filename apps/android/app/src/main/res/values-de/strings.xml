@@ -4,7 +4,7 @@
     <string name="tagline">E-Mail-Archive öffnen, durchsuchen und lesen – schnell und ausschließlich lesend.</string>
     <string name="open_file">Datei öffnen …</string>
     <string name="open_folder">Ordner öffnen …</string>
-    <string name="open_hint">Outlook-Datendateien (.pst), Outlook-Elemente (.msg), E-Mails (.eml) und Postfächer (MBOX, z. B. aus Gmail, Apple Mail oder Thunderbird).</string>
+    <string name="open_hint">Outlook-Datendateien (.pst), Outlook-Elemente (.msg), E-Mails (.eml) und Postfächer (MBOX, z.\u00A0B. aus Gmail, Apple Mail oder Thunderbird).</string>
     <string name="supported_formats">Unterstützte Formate</string>
     <string name="read_only_note">Ihre Dateien werden ausschließlich gelesen und niemals verändert.</string>
     <string name="read_only">Schreibgeschützt</string>
@@ -382,6 +382,11 @@
     <string name="language_system">Wie System</string>
     <string name="clear_recent_files">Zuletzt geöffnete Dateien entfernen</string>
     <string name="recent_files_cleared">Liste geleert</string>
+    <string name="help_feedback">Hilfe &amp; Feedback</string>
+    <string name="website_help">Webseite und Hilfe</string>
+    <string name="source_code">Quellcode auf GitHub</string>
+    <string name="report_problem">Problem melden</string>
+    <string name="rate_app">PST Viewer bewerten</string>
     <string name="about">Über PST Viewer</string>
     <string name="version">Version</string>
     <string name="core_version">E-Mail-Archiv-Engine</string>

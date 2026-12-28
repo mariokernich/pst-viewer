@@ -1,3 +1,4 @@
+import StoreKit
 import SwiftUI
 
 /// The start screen: open a file or folder, or reopen a recent one.
@@ -12,12 +13,13 @@ struct WelcomeView: View {
                     GeometryReader { proxy in
                         ScrollView {
                             HStack(alignment: .center, spacing: 48) {
-                                IntroSection(alignment: .leading)
+                                IntroSection(alignment: .leading, isShort: proxy.size.height < 700)
                                     .frame(maxWidth: 420)
                                 RecentFilesCard()
                                     .frame(maxWidth: 480)
                             }
-                            .padding(40)
+                            .padding(.horizontal, 40)
+                            .padding(.vertical, proxy.size.height < 700 ? 16 : 40)
                             .frame(maxWidth: .infinity, minHeight: proxy.size.height)
                         }
                         .scrollBounceBehavior(.basedOnSize)
@@ -29,7 +31,7 @@ struct WelcomeView: View {
                                 .padding(.vertical, 8)
                         }
                         .listRowBackground(Color.clear)
-                        .listRowInsets(EdgeInsets(top: 0, leading: 4, bottom: 0, trailing: 4))
+                        .listRowInsets(EdgeInsets())
                         RecentFilesSection()
                     }
                 }
@@ -42,22 +44,49 @@ struct WelcomeView: View {
             }
             .navigationBarTitleDisplayMode(.inline)
         }
+        .modifier(ReviewRequest())
+    }
+}
+
+/// Asks for an App Store rating when it is due and the start screen has been
+/// left alone for a moment (see `ReviewPrompt`).
+private struct ReviewRequest: ViewModifier {
+    @Environment(AppModel.self) private var model
+    @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.requestReview) private var requestReview
+    @State private var pending: Task<Void, Never>?
+
+    func body(content: Content) -> some View {
+        content
+            .onChange(of: scenePhase == .active && model.isIdleOnWelcome, initial: true) { _, isCalm in
+                pending?.cancel()
+                guard isCalm else { return }
+                pending = Task {
+                    try? await Task.sleep(for: ReviewPrompt.calmPeriod)
+                    guard !Task.isCancelled, ReviewPrompt.isDue() else { return }
+                    ReviewPrompt.didAsk()
+                    requestReview()
+                }
+            }
+            .onDisappear { pending?.cancel() }
     }
 }
 
 /// App icon, name, open buttons, supported formats and the read-only note.
 private struct IntroSection: View {
     let alignment: HorizontalAlignment
+    /// Tighter where little height is left, as on an open iPhone Duo.
+    var isShort = false
     @Environment(AppModel.self) private var model
     @Environment(\.horizontalSizeClass) private var sizeClass
 
     var body: some View {
-        VStack(alignment: alignment, spacing: 20) {
-            VStack(alignment: alignment, spacing: 12) {
+        VStack(alignment: alignment, spacing: isShort ? 12 : 20) {
+            VStack(alignment: alignment, spacing: isShort ? 8 : 12) {
                 Image(.appMark)
                     .resizable()
-                    .frame(width: 84, height: 84)
-                    .clipShape(.rect(cornerRadius: 19, style: .continuous))
+                    .frame(width: isShort ? 60 : 84, height: isShort ? 60 : 84)
+                    .clipShape(.rect(cornerRadius: isShort ? 14 : 19, style: .continuous))
                     .shadow(color: Color(red: 0.27, green: 0.31, blue: 1).opacity(0.35), radius: 14, y: 8)
                     .accessibilityHidden(true)
                 Text("PST Viewer")
@@ -67,6 +96,8 @@ private struct IntroSection: View {
                     .font(.body)
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(textAlignment)
+                    // Otherwise it is cut to one line when the error banner appears.
+                    .fixedSize(horizontal: false, vertical: true)
             }
 
             if let failure = model.openFailure {
@@ -75,9 +106,14 @@ private struct IntroSection: View {
 
             OpenCard(alignment: alignment, showsDropHint: sizeClass == .regular)
 
-            Label("Your files are only read and never modified.", systemImage: "lock")
-                .font(.footnote)
-                .foregroundStyle(.secondary)
+            // No Label: in a list it reserves a wide column for the icon.
+            HStack(alignment: .firstTextBaseline, spacing: 6) {
+                Image(systemName: "lock")
+                    .accessibilityHidden(true)
+                Text("Your files are only read and never modified.")
+            }
+            .font(.footnote)
+            .foregroundStyle(.secondary)
         }
         .frame(maxWidth: .infinity, alignment: Alignment(horizontal: alignment, vertical: .center))
     }
@@ -144,7 +180,8 @@ private struct OpenCard: View {
             model.importKind = .file
         } label: {
             Label("Open File…", systemImage: "doc")
-                .foregroundStyle(.white)
+                // Black in Dark Mode, where the accent color is too light for white.
+                .foregroundStyle(Color(.systemBackground))
                 .frame(maxWidth: .infinity)
         }
         .modifier(ProminentButtonStyle())
@@ -178,7 +215,7 @@ private struct OpenFailureBanner: View {
                     .foregroundStyle(.secondary)
                 Text(verbatim: URL(filePath: failure.path).lastPathComponent)
                     .font(.caption)
-                    .foregroundStyle(.tertiary)
+                    .foregroundStyle(.secondary)
                     .lineLimit(1)
                     .truncationMode(.middle)
                 if let recent = failure.missingRecent {
@@ -196,7 +233,10 @@ private struct OpenFailureBanner: View {
                 .labelStyle(.iconOnly)
                 .font(.footnote.weight(.semibold))
                 .foregroundStyle(.secondary)
+                .frame(width: 44, height: 44)
+                .contentShape(.rect)
                 .buttonStyle(.borderless)
+                .padding(-14)
         }
         .padding(14)
         .background(Color.red.opacity(0.08), in: .rect(cornerRadius: 16, style: .continuous))
