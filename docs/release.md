@@ -114,7 +114,7 @@ openssl x509 -inform der -in apple-distribution.cer -out apple-distribution.pem
 openssl pkcs12 -export -inkey apple-distribution.key -in apple-distribution.pem -out apple-distribution.p12 -keypbe PBE-SHA1-3DES -certpbe PBE-SHA1-3DES -macalg sha1
 ```
 
-The job runs on the `xcode-27` image: an app built with Xcode 26 does not use the whole display of an iPhone Duo.
+The iPhone and iPad app is built on the `xcode-27` image: built with Xcode 26, it does not use the whole display of an iPhone Duo. When GitHub has no free machine with this image, the job ends with "not acquired by Runner"; rerun it (`gh run rerun <run id> --failed`) or upload from a Mac.
 
 The same script uploads from a Mac with the identities in the keychain (iOS signs automatically through Xcode when `IOS_PROFILE_NAME` is not set):
 
