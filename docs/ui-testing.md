@@ -11,11 +11,18 @@ Look at each changed view in light and dark, in German and in English (German is
 | Surface | Sizes |
 |---|---|
 | iPhone | the smallest and the largest supported phone (iPhone SE and a Pro Max), upright and on its side; standard text and the largest accessibility text |
-| iPhone Duo | closed, half open and open |
+| iPhone Duo | closed, half open and open, upright and on its side (see below) |
 | iPad | the smallest and the largest iPad, upright and on its side, and a narrow window |
 | Android | a small and a large phone, upright and on its side, a tablet; both sides of 600 and 840 dp of width; font scale 100 % and 200 % |
 | Desktop | 860 × 540 (the smallest window), 1280 × 720 at 200 % zoom, a laptop (1280 × 800), 2560 × 1440 |
 | Website | 320, 360, 390, 768, 1024, 1280, 1440, 1920 and 2560 px, and both sides of each breakpoint |
+
+The iPhone Duo follows Apple's [Designing for iPhone Duo](https://developer.apple.com/design/human-interface-guidelines/designing-for-iphone-duo) and [Preparing your app for iPhone Duo](https://developer.apple.com/documentation/technologyoverviews/preparing-your-app-for-iphone-duo):
+
+- One layout for all poses: compact width on the outer display, regular width on the inner one. No sizes tied to a device and no maximum column widths, otherwise the split view cannot share the display evenly at the fold.
+- Nothing important lies on the fold of the half-open device (`GeometryProxy.verticalFold`); folding moves as little as possible.
+- Toolbar items have a title and a symbol, so that the system can place them on the side. Closing a sheet uses `CloseButton` or `DoneButton`.
+- More actions belong into the system's overflow menu (`ToolbarOverflowMenu`); no other button shows the ellipsis. Buttons that are used all the time stay visible (`keptVisible()`).
 
 Two scripts take the pictures and fail when something scrolls sideways or logs an error:
 

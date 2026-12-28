@@ -11,9 +11,13 @@ struct WelcomeView: View {
             Group {
                 if sizeClass == .regular {
                     GeometryReader { proxy in
+                        let fold = proxy.verticalFold
+                        let spacing = max(48, fold?.width ?? 0)
                         ScrollView {
-                            HStack(alignment: .center, spacing: 48) {
+                            HStack(alignment: .center, spacing: spacing) {
                                 IntroSection(alignment: .leading, isShort: proxy.size.height < 700)
+                                    // On a partially open iPhone Duo one column on each side of the fold.
+                                    .frame(width: fold.map { max(0, $0.midX - spacing / 2 - 40) })
                                     .frame(maxWidth: 420)
                                 RecentFilesCard()
                                     .frame(maxWidth: 480)
@@ -140,6 +144,7 @@ private struct OpenCard: View {
                     .accessibilityHidden(true)
                 Text("Drop a mail file or folder here")
                     .font(.headline)
+                    .multilineTextAlignment(.center)
             }
             Text("Outlook data files (.pst), Outlook items (.msg), emails (.eml) and mailboxes (MBOX, e.g. from Gmail, Apple Mail or Thunderbird).")
                 .font(.footnote)

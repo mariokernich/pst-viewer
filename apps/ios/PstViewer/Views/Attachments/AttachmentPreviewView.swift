@@ -24,8 +24,7 @@ struct AttachmentPreviewView: View {
                 .modifier(SizeSubtitle(size: model.current.size))
                 .toolbar {
                     ToolbarItem(placement: .cancellationAction) {
-                        Button("Close") { dismiss() }
-                            .keyboardShortcut(.cancelAction)
+                        CloseButton { dismiss() }
                     }
                     ToolbarItem(placement: .primaryAction) {
                         actions

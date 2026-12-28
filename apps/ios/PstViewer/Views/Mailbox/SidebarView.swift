@@ -24,24 +24,31 @@ struct SidebarView: View {
         .listStyle(.sidebar)
         .navigationTitle(Text("Folders"))
         .toolbar {
-            ToolbarItem(placement: .topBarLeading) {
+            ToolbarItem(placement: .cancellationAction) {
                 Button("Close File", systemImage: "xmark") { app.closeArchive() }
             }
-            ToolbarItem(placement: .topBarTrailing) {
-                Menu("File Information", systemImage: "ellipsis") {
-                    Section(mailbox.store.fileName) {
-                        Button("Open Another File…", systemImage: "doc") { app.importKind = .file }
-                        Button("Open Folder…", systemImage: "folder") { app.importKind = .folder }
-                    }
-                    Section {
-                        Toggle("Show Empty Folders", systemImage: "eye", isOn: $mailbox.showsEmptyFolders)
-                        Button("Settings", systemImage: "gear") { app.showsSettings = true }
-                    }
-                    Section {
-                        Button("Close File", systemImage: "xmark") { app.closeArchive() }
-                    }
+            if #available(iOS 27.0, *) {
+                ToolbarOverflowMenu { fileActions }
+            } else {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Menu("File Information", systemImage: "ellipsis") { fileActions }
                 }
             }
+        }
+    }
+
+    @ViewBuilder private var fileActions: some View {
+        @Bindable var mailbox = mailbox
+        Section(mailbox.store.fileName) {
+            Button("Open Another File…", systemImage: "doc") { app.importKind = .file }
+            Button("Open Folder…", systemImage: "folder") { app.importKind = .folder }
+        }
+        Section {
+            Toggle("Show Empty Folders", systemImage: "eye", isOn: $mailbox.showsEmptyFolders)
+            Button("Settings", systemImage: "gear") { app.showsSettings = true }
+        }
+        Section {
+            Button("Close File", systemImage: "xmark") { app.closeArchive() }
         }
     }
 

@@ -50,6 +50,7 @@ struct MessageScreen: View {
                     Button("Next message", systemImage: "chevron.down") { mailbox.moveSelection(by: 1) }
                         .disabled(!mailbox.canSelectNext)
                 }
+                .keptVisible()
             }
             if case let .loaded(detail) = phase {
                 let hasBoth = detail.hasHTMLContent && !detail.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty

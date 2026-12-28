@@ -111,8 +111,7 @@ struct FilterSheet: View {
                         .disabled(mailbox.activeFilterCount == 0)
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Done") { dismiss() }
-                        .keyboardShortcut(.cancelAction)
+                    DoneButton { dismiss() }
                 }
             }
         }

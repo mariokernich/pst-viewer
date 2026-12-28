@@ -27,8 +27,7 @@ struct HeadersView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Close") { dismiss() }
-                        .keyboardShortcut(.cancelAction)
+                    CloseButton { dismiss() }
                 }
                 if !headers.text.isEmpty {
                     ToolbarItem(placement: .primaryAction) {

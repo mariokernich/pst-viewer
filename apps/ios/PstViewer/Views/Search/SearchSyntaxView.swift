@@ -37,8 +37,7 @@ struct SearchSyntaxView: View {
             NavigationStack {
                 list.toolbar {
                     ToolbarItem(placement: .confirmationAction) {
-                        Button("Done") { dismiss() }
-                            .keyboardShortcut(.cancelAction)
+                        DoneButton { dismiss() }
                     }
                 }
             }

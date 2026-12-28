@@ -13,7 +13,7 @@ The native SwiftUI app of PST Viewer: a strictly read-only viewer for Outlook da
 
 ## Requirements
 
-- Xcode 27 or newer (the app is built with the iOS 27 SDK and runs on iOS 17.0 or newer)
+- Xcode 27.1 or newer (needed for the iPhone Duo; the app runs on iOS 17.0 or newer)
 - For rebuilding the core: Rust via rustup with the targets `aarch64-apple-ios aarch64-apple-ios-sim x86_64-apple-ios` (see [`crates/core/README.md`](../../crates/core/README.md))
 
 ## Building

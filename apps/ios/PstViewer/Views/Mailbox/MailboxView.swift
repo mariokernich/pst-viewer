@@ -12,10 +12,10 @@ struct MailboxView: View {
         NavigationSplitView(columnVisibility: $columnVisibility, preferredCompactColumn: $preferredCompactColumn) {
             SidebarView()
                 // Wide enough for the title between the toolbar buttons.
-                .navigationSplitViewColumnWidth(min: 220, ideal: 290, max: 360)
+                .navigationSplitViewColumnWidth(min: 220, ideal: 290)
         } content: {
             MessageListView()
-                .navigationSplitViewColumnWidth(min: 300, ideal: 360, max: 480)
+                .navigationSplitViewColumnWidth(min: 300, ideal: 360)
         } detail: {
             ReaderView()
         }

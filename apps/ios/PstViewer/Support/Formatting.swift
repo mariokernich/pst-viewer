@@ -104,6 +104,8 @@ enum Formatting {
         let fraction = unit == 0 || value >= 100 ? 0 : 1
         return Measurement(value: value, unit: sizeUnits[unit])
             .formatted(.measurement(width: .abbreviated, usage: .asProvided, numberFormatStyle: .number.precision(.fractionLength(0...fraction))))
+            // Number and unit stay on one line.
+            .replacingOccurrences(of: " ", with: "\u{00a0}")
     }
 
     static func number<Value: BinaryInteger>(_ value: Value) -> String {
