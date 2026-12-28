@@ -74,7 +74,8 @@ class Formatter(val locale: Locale, private val is24Hour: Boolean, private val z
             return "${date(start)} – ${date(last)}"
         }
         if (end == null || end == 0L) return fullDate(start)
-        if (localDate(start) == localDate(end)) return "${fullDate(start)} – ${time(end)}"
+        // Not "um 10:00 – 11:00": the long format puts "um"/"at" before a single time only.
+        if (localDate(start) == localDate(end)) return "${format("EEEEdMMMMy", start)}, ${time(start)}\u00A0– ${time(end)}"
         return "${fullDate(start)} – ${fullDate(end)}"
     }
 

@@ -65,7 +65,7 @@ fun AttachmentStrip(attachments: List<AttachmentInfo>, handler: AttachmentHandle
                 style = MaterialTheme.typography.titleSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 // Lines up with the text of the message header above the cards.
-                modifier = Modifier.weight(1f).padding(start = 4.dp),
+                modifier = Modifier.weight(1f),
             )
             if (visible.size > 1) {
                 TextButton(onClick = handler.saveAll, contentPadding = ButtonDefaults.TextButtonWithIconContentPadding) {

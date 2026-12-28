@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsBottomHeight
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -105,7 +106,7 @@ fun MessageView(
     var view by rememberSaveable(detail.messageRef.toString()) { mutableStateOf(BodyView.HTML) }
     Column(modifier.verticalScroll(rememberScrollState())) {
         MessageHeader(detail, terms, folderName, actions)
-        val cardModifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp)
+        val cardModifier = Modifier.padding(horizontal = 20.dp, vertical = 6.dp)
         detail.appointment?.let { AppointmentCard(it, cardModifier) }
         detail.task?.let { TaskCard(it, cardModifier) }
         detail.contact?.takeIf { it.isNotEmpty() }?.let { ContactCard(it, cardModifier) }
@@ -118,7 +119,7 @@ fun MessageView(
                 }
             }
         }
-        AttachmentStrip(detail.attachments, actions.attachments, Modifier.padding(horizontal = 16.dp, vertical = 8.dp))
+        AttachmentStrip(detail.attachments, actions.attachments, Modifier.padding(horizontal = 20.dp, vertical = 8.dp))
         MessageBody(detail, terms, view, { view = it }, remoteAllowed, actions)
         Spacer(Modifier.windowInsetsBottomHeight(WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom)))
     }
@@ -228,7 +229,7 @@ private fun RecipientLine(label: String, people: List<Recipient>, terms: List<St
             label,
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.width(32.dp).padding(top = 1.dp),
+            modifier = Modifier.widthIn(min = 32.dp).padding(top = 1.dp, end = 6.dp),
         )
         FlowRow(Modifier.weight(1f), itemVerticalAlignment = Alignment.CenterVertically) {
             shown.forEachIndexed { index, person ->
@@ -349,7 +350,7 @@ private fun MessageBody(
         }
     }
     if (htmlHasContent && detail.text.isNotBlank()) {
-        SingleChoiceSegmentedButtonRow(Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) {
+        SingleChoiceSegmentedButtonRow(Modifier.padding(horizontal = 20.dp, vertical = 4.dp)) {
             listOf(BodyView.HTML to R.string.view_html, BodyView.TEXT to R.string.view_text).forEachIndexed { index, (option, label) ->
                 SegmentedButton(
                     selected = view == option,
@@ -364,7 +365,7 @@ private fun MessageBody(
         Surface(
             color = colors.surfaceContainerHigh,
             shape = RoundedCornerShape(16.dp),
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp),
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 6.dp),
         ) {
             Row(Modifier.padding(start = 14.dp, end = 8.dp, top = 8.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                 SymbolIcon(R.drawable.ic_hide_image, null, Modifier.size(20.dp), tint = colors.onSurfaceVariant)
@@ -379,7 +380,7 @@ private fun MessageBody(
         current != null && showHtml -> Card(
             shape = RoundedCornerShape(16.dp),
             colors = CardDefaults.cardColors(containerColor = Color.White),
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp),
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp),
         ) {
             MailWebView(current.html, remoteAllowed, transparent = false, wrapContent = true, onLinkFailed = actions.linkFailed)
         }
