@@ -114,6 +114,8 @@ openssl x509 -inform der -in apple-distribution.cer -out apple-distribution.pem
 openssl pkcs12 -export -inkey apple-distribution.key -in apple-distribution.pem -out apple-distribution.p12 -keypbe PBE-SHA1-3DES -certpbe PBE-SHA1-3DES -macalg sha1
 ```
 
+The job runs on the `xcode-27` image: an app built with Xcode 26 does not use the whole display of an iPhone Duo.
+
 The same script uploads from a Mac with the identities in the keychain (iOS signs automatically through Xcode when `IOS_PROFILE_NAME` is not set):
 
 ```bash

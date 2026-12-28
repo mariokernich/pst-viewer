@@ -196,7 +196,8 @@ jobs:
   app-store:
     needs: release-please
     if: ${{ !cancelled() && (needs.release-please.outputs.created == 'true' || inputs.tag != '' || inputs.store-version != '') }}
-    runs-on: macos-latest
+    # Built with Xcode 26 the app does not use the whole display of an iPhone Duo.
+    runs-on: xcode-27
     env:
       ASC_KEY: ${{ secrets.APP_STORE_CONNECT_API_KEY }}
       ASC_KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
