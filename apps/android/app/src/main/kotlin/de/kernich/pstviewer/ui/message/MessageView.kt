@@ -241,7 +241,7 @@ private fun RecipientLine(label: String, people: List<Recipient>, terms: List<St
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.primary,
                     fontWeight = FontWeight.Medium,
-                    modifier = Modifier.clickable(role = Role.Button) { expanded = true }.padding(horizontal = 6.dp, vertical = 2.dp),
+                    modifier = Modifier.clickable(role = Role.Button) { expanded = true }.padding(top = 2.dp, end = 6.dp, bottom = 2.dp),
                 )
             }
             if (expanded && people.size > COLLAPSED_RECIPIENTS) {

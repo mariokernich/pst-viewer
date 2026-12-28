@@ -107,7 +107,8 @@ private fun AttachmentCard(attachment: AttachmentInfo, handler: AttachmentHandle
                 FileBadge(attachment.name)
             }
             Column(Modifier.weight(1f, fill = false).padding(start = 10.dp)) {
-                Text(attachment.name, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                // Shortened in the middle, so that the file extension stays.
+                Text(attachment.name, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
                 Text(
                     if (attachment.isMessage) stringResource(R.string.attached_message) else format.size(attachment.size),
                     style = MaterialTheme.typography.bodySmall,

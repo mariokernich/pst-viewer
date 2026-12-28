@@ -108,7 +108,9 @@ class Formatter(val locale: Locale, private val is24Hour: Boolean, private val z
         val number = NumberFormat.getInstance(locale).apply {
             maximumFractionDigits = if (unit == 0 || value >= 100) 0 else 1
         }
-        return MeasureFormat.getInstance(uLocale, MeasureFormat.FormatWidth.SHORT, number).format(Measure(value, SIZE_UNITS[unit]))
+        // Written out for bytes: "796 bytes", where the short form is "796 byte" in English.
+        val width = if (unit == 0) MeasureFormat.FormatWidth.WIDE else MeasureFormat.FormatWidth.SHORT
+        return MeasureFormat.getInstance(uLocale, width, number).format(Measure(value, SIZE_UNITS[unit]))
     }
 
     fun number(value: Long): String = numbers.format(value)

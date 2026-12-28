@@ -307,8 +307,7 @@ private fun RecentSection(viewModel: MainViewModel, recent: List<RecentFile>, mo
 @Composable
 private fun RecentRow(file: RecentFile, missing: Boolean, onOpen: () -> Unit, onRemove: () -> Unit) {
     val format = rememberFormatter()
-    val details = listOfNotNull(
-        file.location.ifEmpty { null },
+    val facts = listOfNotNull(
         if (file.isFolder) null else file.size.takeIf { it >= 0 }?.let(format::size),
         file.itemCount?.let { pluralStringResource(R.plurals.item_count, it, format.number(it.toLong())) },
     ).joinToString(" · ")
@@ -338,7 +337,13 @@ private fun RecentRow(file: RecentFile, missing: Boolean, onOpen: () -> Unit, on
         },
         supportingContent = {
             Column {
-                if (details.isNotEmpty()) Text(details, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                // The folder gives way, size and item count stay readable.
+                Row {
+                    if (file.location.isNotEmpty()) {
+                        Text(file.location, maxLines = 1, overflow = TextOverflow.MiddleEllipsis, modifier = Modifier.weight(1f, fill = false))
+                    }
+                    if (facts.isNotEmpty()) Text(if (file.location.isEmpty()) facts else " · $facts", maxLines = 1)
+                }
                 Text(opened, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.outline)
             }
         },

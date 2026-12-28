@@ -112,13 +112,13 @@ fun FilterSheet(viewModel: MailboxViewModel, onDismiss: () -> Unit, onOpenHelp: 
                 val fields = filters.fields.ifEmpty { SearchField.entries }
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     SearchField.entries.forEach { field ->
-                        FilterChip(
+                        CheckChip(
                             selected = field in fields,
                             onClick = {
                                 val next = if (field in fields) fields - field else fields + field
                                 viewModel.updateFilters { it.copy(fields = if (next.isEmpty() || next.size == SearchField.entries.size) emptyList() else next) }
                             },
-                            label = { Text(stringResource(fieldLabel(field))) },
+                            label = stringResource(fieldLabel(field)),
                         )
                     }
                 }
@@ -127,7 +127,7 @@ fun FilterSheet(viewModel: MailboxViewModel, onDismiss: () -> Unit, onOpenHelp: 
             Section(R.string.filter_date) {
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     DatePreset.entries.forEach { preset ->
-                        FilterChip(
+                        CheckChip(
                             selected = filters.datePreset == preset,
                             onClick = {
                                 if (preset == DatePreset.CUSTOM) {
@@ -136,7 +136,7 @@ fun FilterSheet(viewModel: MailboxViewModel, onDismiss: () -> Unit, onOpenHelp: 
                                     viewModel.updateFilters { it.copy(datePreset = preset, dateFrom = null, dateTo = null) }
                                 }
                             },
-                            label = { Text(stringResource(datePresetLabel(preset))) },
+                            label = stringResource(datePresetLabel(preset)),
                         )
                     }
                 }
@@ -188,10 +188,10 @@ fun FilterSheet(viewModel: MailboxViewModel, onDismiss: () -> Unit, onOpenHelp: 
             Section(R.string.filter_attachment_type) {
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     AttachmentType.entries.forEach { type ->
-                        FilterChip(
+                        CheckChip(
                             selected = filters.attachmentType == type,
                             onClick = { viewModel.updateFilters { it.copy(attachmentType = if (it.attachmentType == type) null else type) } },
-                            label = { Text(stringResource(attachmentTypeLabel(type))) },
+                            label = stringResource(attachmentTypeLabel(type)),
                         )
                     }
                 }
@@ -200,10 +200,10 @@ fun FilterSheet(viewModel: MailboxViewModel, onDismiss: () -> Unit, onOpenHelp: 
             Section(R.string.filter_kinds) {
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     KINDS.forEach { kind ->
-                        FilterChip(
+                        CheckChip(
                             selected = kind in filters.kinds,
                             onClick = { viewModel.updateFilters { it.copy(kinds = if (kind in it.kinds) it.kinds - kind else it.kinds + kind) } },
-                            label = { Text(stringResource(kindLabel(kind))) },
+                            label = stringResource(kindLabel(kind)),
                         )
                     }
                 }
@@ -296,6 +296,21 @@ private fun FlagChip(label: Int, icon: Int, selected: Boolean, onClick: () -> Un
         onClick = onClick,
         label = { Text(stringResource(label)) },
         leadingIcon = { Icon(painterResource(icon), contentDescription = null, modifier = Modifier.size(18.dp)) },
+    )
+}
+
+/** Filter chip with the check mark of Material 3, so that the color is not the only sign of the selection. */
+@Composable
+private fun CheckChip(selected: Boolean, onClick: () -> Unit, label: String) {
+    FilterChip(
+        selected = selected,
+        onClick = onClick,
+        label = { Text(label) },
+        leadingIcon = if (selected) {
+            { Icon(painterResource(R.drawable.ic_check), contentDescription = null, modifier = Modifier.size(18.dp)) }
+        } else {
+            null
+        },
     )
 }
 
