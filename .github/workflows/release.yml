@@ -174,6 +174,7 @@ jobs:
           echo "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/release.jks"
           export PST_VIEWER_KEYSTORE="$RUNNER_TEMP/release.jks"
           ./gradlew testDebugUnitTest assembleRelease bundleRelease
+          "$GITHUB_WORKSPACE/tools/light-bundle.sh" app/build/outputs/bundle/release/app-release.aab "$RUNNER_TEMP/light"
           rm "$PST_VIEWER_KEYSTORE"
           cp app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/PST-Viewer-android.apk"
           cp app/build/outputs/bundle/release/app-release.aab "$RUNNER_TEMP/PST-Viewer-android.aab"
@@ -183,6 +184,13 @@ jobs:
         with:
           name: google-play-bundle
           path: ${{ runner.temp }}/PST-Viewer-android.aab
+          if-no-files-found: error
+      - name: Keep the light bundle and its crash report files
+        if: steps.signing.outputs.enabled == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: google-play-bundle-light
+          path: ${{ runner.temp }}/light
           if-no-files-found: error
       - name: Upload to the release
         if: steps.signing.outputs.enabled == 'true' && inputs.store-version == ''

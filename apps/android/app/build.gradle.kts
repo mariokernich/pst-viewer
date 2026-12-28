@@ -30,6 +30,9 @@ android {
     compileSdk {
         version = release(37) { minorApiLevel = 2 }
     }
+    // Strips the symbols from the native libraries; keep in step with the NDK in
+    // .github/workflows/release.yml.
+    ndkVersion = "30.0.16248370"
 
     defaultConfig {
         applicationId = "de.kernich.pstviewer"

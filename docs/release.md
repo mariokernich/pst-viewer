@@ -42,6 +42,8 @@ gh workflow run release.yml --ref <branch> -f store-version=1.1.0
 
 This run creates no tag and no GitHub release. It uploads the Apple builds to App Store Connect (TestFlight) and keeps the bundle for Google Play. Google Play takes every version code only once: if a bundle of this version was already uploaded, the release needs the next patch version.
 
+The artifact `google-play-bundle-light` holds the same app without the files for crash reports, for uploads with a size limit. Add these files in Play Console afterwards: App bundle explorer → version → Downloads → `mapping.txt` and `native-debug-symbols.zip`. Upload either this bundle or the full one, not both.
+
 ## One-time repository settings
 
 - **Settings → Actions → General → Workflow permissions:** "Read and write permissions" and **"Allow GitHub Actions to create and approve pull requests"** (release-please needs both).
