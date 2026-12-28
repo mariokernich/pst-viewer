@@ -9,16 +9,19 @@
   color-scheme: light dark;
   --accent: #0a84ff;
   --accent-fg: #ffffff;
+  --accent-text: color-mix(in srgb, var(--accent) 78%, #000000);
 
   --fg: #1d1d1f;
-  --fg-muted: #6e6e73;
-  --fg-subtle: #a1a1a6;
+  /* Both keep at least 4.5:1 on every surface: they carry text. */
+  --fg-muted: #5c5c61;
+  --fg-subtle: #6b6b70;
 
   --window: #f2f2f5;
   --sidebar: #ececf0;
   --surface: #ffffff;
   --surface-raised: #ffffff;
   --surface-sunken: #f5f5f7;
+  --segment: #ffffff;
   --paper: #ffffff;
 
   --line: rgb(0 0 0 / 0.08);
@@ -40,15 +43,18 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
+    --accent-text: color-mix(in srgb, var(--accent) 65%, #ffffff);
+
     --fg: #f5f5f7;
-    --fg-muted: #a1a1a6;
-    --fg-subtle: #6e6e73;
+    --fg-muted: #b0b0b5;
+    --fg-subtle: #98989d;
 
     --window: #1c1c1e;
     --sidebar: #232325;
     --surface: #1e1e20;
     --surface-raised: #2c2c2e;
     --surface-sunken: #171719;
+    --segment: #636366;
     --paper: #ffffff;
 
     --line: rgb(255 255 255 / 0.08);
@@ -61,8 +67,8 @@
     --danger: #ff453a;
     --warning: #ff9f0a;
     --success: #30d158;
-    --highlight: #b8901a;
-    --highlight-fg: #ffffff;
+    --highlight: #d4a72c;
+    --highlight-fg: #1d1d1f;
 
     --shadow-popover: 0 16px 48px rgb(0 0 0 / 0.5), 0 0 0 0.5px rgb(255 255 255 / 0.12);
     --shadow-card: 0 0 0 0.5px rgb(255 255 255 / 0.1);
@@ -79,11 +85,16 @@ html.platform-win32 {
   --sidebar: transparent;
 }
 
+/* Windows too low for the full start screen (the smallest one is 540 px high). */
+@custom-variant short (@media (max-height: 680px));
+
 @theme inline {
   --font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI Variable Text', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --font-mono: ui-monospace, 'SF Mono', 'Cascadia Code', Menlo, Consolas, monospace;
 
   --color-accent: var(--accent);
+  /* The accent color comes from the system and is often too light or too dark for text. */
+  --text-color-accent: var(--accent-text);
   --color-accent-fg: var(--accent-fg);
   --color-fg: var(--fg);
   --color-fg-muted: var(--fg-muted);
@@ -93,6 +104,7 @@ html.platform-win32 {
   --color-surface: var(--surface);
   --color-surface-raised: var(--surface-raised);
   --color-surface-sunken: var(--surface-sunken);
+  --color-segment: var(--segment);
   --color-paper: var(--paper);
   --color-line: var(--line);
   --color-line-strong: var(--line-strong);
@@ -176,6 +188,10 @@ html.platform-win32 {
 
   button {
     cursor: default;
+  }
+
+  input {
+    text-overflow: ellipsis;
   }
 
   input::placeholder {

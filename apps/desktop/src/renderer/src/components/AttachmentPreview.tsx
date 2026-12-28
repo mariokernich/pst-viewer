@@ -11,6 +11,7 @@ import { FileBadge } from './Attachments'
 import { HtmlBody } from './MessageBody'
 import { Button, IconButton } from './ui/Button'
 import { Spinner } from './ui/Controls'
+import { FileName } from './ui/FileName'
 import { Dialog } from './ui/Overlay'
 
 const MAX_TEXT_BYTES = 2 * 1024 * 1024
@@ -44,7 +45,7 @@ export function AttachmentPreviewDialog() {
         item ? (
           <span className="flex min-w-0 items-center gap-2.5">
             <FileBadge name={item.name} className="h-7 w-6 scale-90" />
-            <span className="min-w-0 truncate">{item.name}</span>
+            <FileName name={item.name} />
             <span className="shrink-0 text-[12px] font-normal text-fg-muted">{formatSize(item.size)}</span>
           </span>
         ) : (
@@ -416,7 +417,7 @@ function NoPreview({ data }: { data: PreviewData }) {
   return (
     <div className="flex flex-1 animate-fade-in flex-col items-center justify-center px-10 pb-10 text-center">
       <FileBadge name={data.fileName} className="h-[74px] w-16 scale-[1.6]" />
-      <div className="mt-8 max-w-[520px] truncate text-[16px] font-semibold">{data.fileName}</div>
+      <FileName name={data.fileName} className="mt-8 max-w-[520px] text-[16px] font-semibold" />
       <div className="mt-1 text-[12.5px] text-fg-muted">
         {formatSize(data.size)} · {data.mimeType}
       </div>

@@ -27,7 +27,7 @@ export function Segmented<T extends string>({ value, options, onChange, label, s
             className={clsx(
               'flex-1 rounded-[7px] px-2.5 font-medium whitespace-nowrap transition-all duration-150',
               size === 'sm' ? 'h-6 text-[11.5px]' : 'h-7 text-[12px]',
-              selected ? 'bg-surface-raised text-fg shadow-[0_1px_2px_rgb(0_0_0/0.12),0_0_0_0.5px_rgb(0_0_0/0.06)]' : 'text-fg-muted hover:text-fg'
+              selected ? 'bg-segment text-fg shadow-[0_1px_2px_rgb(0_0_0/0.12),0_0_0_0.5px_rgb(0_0_0/0.06)]' : 'text-fg-muted hover:text-fg'
             )}
           >
             {option.label}

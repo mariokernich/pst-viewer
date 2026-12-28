@@ -258,15 +258,15 @@ const MessageRow = memo(function MessageRow({
       </div>
       <div className="min-w-0 flex-1">
         <div className="flex items-baseline gap-2">
-          <span className={clsx('min-w-0 flex-1 truncate text-[13.5px]', unread ? 'font-bold' : 'font-semibold')}>
+          <span dir="auto" className={clsx('min-w-0 flex-1 truncate text-left text-[13.5px]', unread ? 'font-bold' : 'font-semibold')}>
             {sentFolder && summary.toLine ? <span className={strong ? 'opacity-80' : 'text-fg-muted'}>{t('to')}: </span> : null}
             {person ? <Highlight text={person} terms={terms} /> : <span className="italic opacity-70">{t('noSender')}</span>}
           </span>
-          <span className={clsx('shrink-0 text-[11.5px] tabular-nums', strong ? 'text-accent-fg/85' : 'text-fg-muted')}>{formatListDate(summary.date)}</span>
+          <span className={clsx('shrink-0 text-[11.5px] tabular-nums', strong ? 'text-accent-fg' : 'text-fg-muted')}>{formatListDate(summary.date)}</span>
         </div>
         <div className="mt-px flex items-center gap-1.5">
           {KindIcon && <KindIcon className="size-3.5 shrink-0 opacity-75" strokeWidth={2} aria-label={kindLabel(summary.kind, true)} />}
-          <span className={clsx('min-w-0 flex-1 truncate text-[12.5px]', unread && 'font-semibold')}>
+          <span dir="auto" className={clsx('min-w-0 flex-1 truncate text-left text-[12.5px]', unread && 'font-semibold')}>
             {summary.subject ? <Highlight text={summary.subject} terms={terms} /> : <span className="italic opacity-70">{t('noSubject')}</span>}
           </span>
           {folder && (
@@ -276,7 +276,7 @@ const MessageRow = memo(function MessageRow({
           )}
           <RowIcons summary={summary} strong={strong} />
         </div>
-        <div className={clsx('mt-0.5 line-clamp-2 text-[12px] leading-[16px] break-words', strong ? 'text-accent-fg/80' : 'text-fg-muted')}>
+        <div dir="auto" className={clsx('mt-0.5 line-clamp-2 text-left text-[12px] leading-[16px] break-words', strong ? 'text-accent-fg' : 'text-fg-muted')}>
           <Highlight text={summary.preview} terms={terms} />
         </div>
       </div>
@@ -429,7 +429,7 @@ function EmptyList() {
               {t('searchEverywhere')}
             </Button>
           )}
-          <Button size="sm" variant="ghost" onClick={() => useApp.getState().resetFilters()}>
+          <Button size="sm" onClick={() => useApp.getState().resetFilters()}>
             {t('resetFilters')}
           </Button>
         </div>

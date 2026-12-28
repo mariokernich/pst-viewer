@@ -11,7 +11,7 @@ const KINDS: ItemKind[] = ['mail', 'meeting', 'appointment', 'contact', 'task', 
 const ATTACHMENT_TYPES: AttachmentType[] = ['pdf', 'image', 'office', 'archive', 'calendar', 'message']
 const SIZES: { value: string; bytes: number | null; label: string }[] = [
   { value: 'any', bytes: null, label: '' },
-  { value: '100k', bytes: 100 * 1024, label: '100 KB' },
+  { value: '100k', bytes: 100 * 1024, label: '100 kB' },
   { value: '1m', bytes: 1024 * 1024, label: '1 MB' },
   { value: '10m', bytes: 10 * 1024 * 1024, label: '10 MB' }
 ]
@@ -134,7 +134,7 @@ export function FilterPanel() {
         </Section>
       </div>
 
-      <footer className="flex items-center justify-between border-t border-line px-3 py-2.5">
+      <footer className="sticky bottom-0 flex items-center justify-between border-t border-line bg-surface-raised px-3 py-2.5">
         <Button variant="ghost" size="sm" icon={CircleHelp} onClick={() => useApp.getState().setUi({ helpOpen: true, filtersOpen: false })}>
           {t('searchSyntax')}
         </Button>

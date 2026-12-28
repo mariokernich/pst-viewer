@@ -10,6 +10,7 @@ import { useApp } from '@/store'
 import { AppIcon } from './AppIcon'
 import { Button, IconButton } from './ui/Button'
 import { Kbd } from './ui/Controls'
+import { FileName } from './ui/FileName'
 
 export function WelcomeScreen({ dragActive }: { dragActive: boolean }) {
   const recent = useApp((s) => s.recent)
@@ -22,34 +23,36 @@ export function WelcomeScreen({ dragActive }: { dragActive: boolean }) {
       <div className="drag flex h-11 shrink-0 items-center justify-end px-3 in-[.platform-win32]:pr-40">
         <UpdatePill />
       </div>
-      <div className="flex min-h-0 flex-1 items-center justify-center gap-[clamp(2rem,4vw,3rem)] overflow-auto px-8 pb-12 max-[820px]:flex-col max-[820px]:justify-start">
-        <section className="flex w-[min(420px,40vw)] shrink-0 animate-slide-up flex-col max-[820px]:w-full max-[820px]:max-w-[420px]">
-          <AppIcon size={84} className="drop-shadow-[0_10px_24px_rgb(70_80_255/0.35)]" />
-          <h1 className="mt-6 text-[32px] leading-tight font-semibold tracking-tight">{t('appName')}</h1>
+      <div className="flex min-h-0 flex-1 items-center-safe justify-center gap-[clamp(2rem,4vw,3rem)] overflow-auto px-8 pb-12 short:pb-4 max-[820px]:flex-col max-[820px]:justify-start">
+        <section className="flex w-[min(420px,43vw)] shrink-0 animate-slide-up flex-col max-[820px]:w-full max-[820px]:max-w-[420px]">
+          <div className="flex flex-col gap-6 short:flex-row short:items-center short:gap-4">
+            <AppIcon size={84} className="drop-shadow-[0_10px_24px_rgb(70_80_255/0.35)] short:size-12 short:drop-shadow-none" />
+            <h1 className="text-[32px] leading-tight font-semibold tracking-tight short:text-[26px]">{t('appName')}</h1>
+          </div>
           <p className="mt-2 text-[15px] leading-relaxed text-fg-muted">{t('tagline')}</p>
 
           {openError && <OpenErrorBanner />}
 
           <div
             className={clsx(
-              'mt-7 flex flex-col items-center rounded-3xl border-2 border-dashed px-6 py-7 text-center transition-all duration-200',
+              'mt-7 flex flex-col items-center rounded-3xl border-2 border-dashed px-6 py-7 text-center short:mt-4 short:px-3 short:py-4 transition-all duration-200',
               dragActive ? 'scale-[1.02] border-accent bg-accent/10' : 'border-line-strong bg-surface/40'
             )}
           >
-            <div className={clsx('flex size-12 items-center justify-center rounded-2xl transition-colors', dragActive ? 'bg-accent text-accent-fg' : 'bg-fill text-fg-muted')}>
+            <div className={clsx('flex size-12 items-center justify-center rounded-2xl transition-colors short:hidden', dragActive ? 'bg-accent text-accent-fg' : 'bg-fill text-fg-muted')}>
               <Upload className="size-6" strokeWidth={1.8} />
             </div>
-            <div className="mt-3 text-[15px] font-semibold">{dragActive ? t('dropOverlay') : t('dropHere')}</div>
+            <div className="mt-3 text-[15px] font-semibold short:mt-0">{dragActive ? t('dropOverlay') : t('dropHere')}</div>
             <p className="mt-1 max-w-[320px] text-[12.5px] leading-relaxed text-fg-muted">{t('dropHint')}</p>
-            <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
+            <div className="mt-5 flex flex-wrap items-center justify-center gap-2 short:mt-3">
               <Button variant="primary" size="lg" icon={FolderOpen} onClick={() => void openDialog('file')}>
                 {t('openFile')}
               </Button>
-              <Button variant="ghost" size="lg" icon={Folder} className="text-accent" onClick={() => void openDialog('folder')}>
+              <Button size="lg" icon={Folder} onClick={() => void openDialog('folder')}>
                 {t('openFolder')}
               </Button>
             </div>
-            <div className="mt-4 flex flex-wrap justify-center gap-1.5" aria-label={t('supportedFormats')}>
+            <div className="mt-4 flex flex-wrap justify-center gap-1.5 short:mt-3" aria-label={t('supportedFormats')}>
               {['PST', 'MSG', 'EML', 'MBOX'].map((format) => (
                 <span key={format} className="rounded-md bg-fill px-1.5 py-0.5 font-mono text-[10.5px] font-semibold tracking-wide text-fg-muted">
                   {format}
@@ -58,7 +61,7 @@ export function WelcomeScreen({ dragActive }: { dragActive: boolean }) {
             </div>
           </div>
 
-          <div className="mt-5 flex items-center gap-2 text-[12.5px] text-fg-muted">
+          <div className="mt-5 flex items-center gap-2 text-[12.5px] short:mt-3 text-fg-muted">
             <Lock className="size-3.5 shrink-0" strokeWidth={2} />
             <span>{t('readOnlyNote')}</span>
           </div>
@@ -78,7 +81,7 @@ export function WelcomeScreen({ dragActive }: { dragActive: boolean }) {
 
         <section
           aria-label={t('recentFiles')}
-          className="flex max-h-[min(600px,100%)] w-[min(480px,46vw)] shrink-0 animate-slide-up flex-col rounded-3xl border border-line bg-surface/75 shadow-card backdrop-blur-xl [animation-delay:60ms] max-[820px]:w-full max-[820px]:max-w-[480px]"
+          className="flex max-h-[min(600px,100%)] w-[min(480px,43vw)] shrink-0 animate-slide-up flex-col rounded-3xl border border-line bg-surface/75 shadow-card backdrop-blur-xl [animation-delay:60ms] max-[820px]:w-full max-[820px]:max-w-[480px]"
         >
           <header className="flex h-12 shrink-0 items-center justify-between pr-2.5 pl-5">
             <h2 className="flex items-center gap-2 text-[13px] font-semibold">
@@ -231,7 +234,7 @@ function RecentRow({ file }: { file: RecentFile }) {
         <PstFileIcon path={file.path} isFolder={file.isFolder} />
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2">
-            <span className="truncate text-[13.5px] font-semibold">{file.name}</span>
+            <FileName name={file.name} className="text-[13.5px] font-semibold" />
             {!file.exists && <span className="shrink-0 rounded-full bg-danger/12 px-1.5 py-px text-[10.5px] font-semibold text-danger">{t('fileMissing')}</span>}
           </div>
           <div className="mt-0.5 truncate text-[12px] text-fg-muted">{details.join(' · ')}</div>

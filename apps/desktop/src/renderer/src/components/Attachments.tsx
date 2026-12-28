@@ -6,6 +6,7 @@ import { t, tp } from '@/i18n'
 import { formatSize } from '@/lib/format'
 import { useApp } from '@/store'
 import { Button } from './ui/Button'
+import { FileName } from './ui/FileName'
 import { Menu, type MenuEntry } from './ui/Overlay'
 
 const TYPE_COLORS: [RegExp, string, string][] = [
@@ -27,7 +28,7 @@ export function FileBadge({ name, className }: { name: string; className?: strin
   const color = match ? match[1] : '#8e8e93'
   return (
     <div className={clsx('relative flex h-9 w-8 shrink-0 items-end justify-center rounded-[7px] pb-1', className)} style={{ background: `${color}1f` }} aria-hidden>
-      <span className="text-[8.5px] font-bold tracking-wide" style={{ color }}>
+      <span className="text-[8.5px] font-bold tracking-wide" style={{ color: `color-mix(in srgb, ${color} 60%, var(--fg))` }}>
         {ext.slice(0, 4)}
       </span>
       <span className="absolute top-0 right-0 size-2.5 rounded-tr-[7px] rounded-bl-[4px]" style={{ background: `${color}55` }} />
@@ -45,12 +46,12 @@ export function AttachmentBar({ refValue, attachments }: { refValue: MessageRef;
       <div className="mb-2 flex items-center gap-2">
         <span className="text-[12px] font-semibold text-fg-muted">{tp('attachments', visible.length)}</span>
         {visible.length > 1 && (
-          <Button variant="ghost" size="sm" icon={Download} className="ml-auto text-accent" onClick={() => void saveAttachments(refValue)}>
+          <Button variant="ghost" size="sm" icon={Download} className="-mr-2.5 ml-auto text-accent" onClick={() => void saveAttachments(refValue)}>
             {t('saveAll')}
           </Button>
         )}
       </div>
-      <div className="flex flex-wrap gap-2">
+      <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,230px),1fr))] gap-2">
         {visible.map((attachment) => (
           <AttachmentCard key={attachment.index} refValue={refValue} attachment={attachment} all={attachments} />
         ))}
@@ -82,7 +83,7 @@ function AttachmentCard({ refValue, attachment, all }: { refValue: MessageRef; a
   return (
     <div
       ref={card}
-      className="group relative flex h-[52px] max-w-[300px] min-w-[190px] items-stretch rounded-xl border border-line bg-surface-raised shadow-card transition-colors hover:border-line-strong"
+      className="group relative flex h-[52px] min-w-0 items-stretch rounded-xl border border-line bg-surface-raised shadow-card transition-colors hover:border-line-strong"
       onContextMenu={(event) => {
         event.preventDefault()
         setMenuOpen(true)
@@ -109,11 +110,12 @@ function AttachmentCard({ refValue, attachment, all }: { refValue: MessageRef; a
           <FileBadge name={attachment.name} />
         )}
         <div className="min-w-0 flex-1">
-          <div className="truncate text-[12.5px] font-medium">{attachment.name}</div>
+          <FileName name={attachment.name} className="text-[12.5px] font-medium" />
           <div className="text-[11px] text-fg-muted">{attachment.isMessage ? t('attachedMessage') : formatSize(attachment.size)}</div>
         </div>
       </button>
-      <div className="flex items-center gap-0.5 pr-1.5 opacity-0 transition-opacity group-focus-within:opacity-100 group-hover:opacity-100">
+      {/* Lies over the end of the name, which has the full width until then. */}
+      <div className="absolute top-1/2 right-1.5 flex -translate-y-1/2 items-center gap-0.5 rounded-lg bg-surface-raised opacity-0 transition-opacity group-focus-within:opacity-100 group-hover:opacity-100">
         {!attachment.isMessage && (
           <CardAction icon={ExternalLink} label={t('openWithApp')} onClick={() => void openAttachment(refValue, attachment.index)} />
         )}

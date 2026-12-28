@@ -1,5 +1,5 @@
 import clsx from 'clsx'
-import { AtSign, CircleX, CornerDownLeft, Flag, FolderOpen, History, type LucideIcon, Mail, Paperclip, Search, SlidersHorizontal, TextSearch } from 'lucide-react'
+import { AtSign, CircleX, CornerDownLeft, FolderOpen, History, type LucideIcon, Mail, Paperclip, Search, SlidersHorizontal, TextSearch, TriangleAlert } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { countActiveFilters } from '@shared/filters'
 import type { SearchField } from '@shared/types'
@@ -247,7 +247,7 @@ function useSuggestions(query: string, close: () => void): Suggestion[] {
       const quick: [string, LucideIcon, () => void][] = [
         [t('read_unread'), Mail, () => state().setFilters({ readState: 'unread' })],
         [t('flagHasAttachments'), Paperclip, () => state().setFilters({ hasAttachments: true })],
-        [t('flagImportant'), Flag, () => state().setFilters({ important: true })]
+        [t('flagImportant'), TriangleAlert, () => state().setFilters({ important: true })]
       ]
       for (const [label, icon, run] of quick) {
         result.push({

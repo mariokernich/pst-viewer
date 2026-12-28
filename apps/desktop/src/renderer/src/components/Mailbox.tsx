@@ -92,7 +92,7 @@ function Toolbar({ listWidth }: { listWidth: number }) {
       style={{ paddingLeft: !sidebarVisible && isMac ? 84 : 10 }}
     >
       <IconButton icon={PanelLeft} label={t('toggleSidebar')} active={!sidebarVisible} onClick={() => setUi({ sidebarVisible: !sidebarVisible })} />
-      <div className="flex min-w-0 items-center" style={{ width: Math.max(260, listWidth - 46) }}>
+      <div className="flex min-w-0 items-center" style={{ width: Math.max(320, listWidth - 46) }}>
         <SearchBox />
       </div>
       <div className="flex-1" />
