@@ -11,7 +11,8 @@ struct MailboxView: View {
     var body: some View {
         NavigationSplitView(columnVisibility: $columnVisibility, preferredCompactColumn: $preferredCompactColumn) {
             SidebarView()
-                .navigationSplitViewColumnWidth(min: 220, ideal: 270, max: 360)
+                // Wide enough for the title between the toolbar buttons.
+                .navigationSplitViewColumnWidth(min: 220, ideal: 290, max: 360)
         } content: {
             MessageListView()
                 .navigationSplitViewColumnWidth(min: 300, ideal: 360, max: 480)
@@ -31,7 +32,9 @@ struct MailboxView: View {
             SearchSyntaxView()
                 .environment(mailbox)
         }
-        .navigationSplitViewStyle(.balanced)
+        #if DEBUG
+        .modifier(DemoColumns(visibility: $columnVisibility))
+        #endif
     }
 }
 
@@ -53,3 +56,18 @@ extension MailboxView {
         return .doubleColumn
     }
 }
+
+#if DEBUG
+/// Shows all three columns side by side for screenshots (`-demoColumns all`).
+private struct DemoColumns: ViewModifier {
+    @Binding var visibility: NavigationSplitViewVisibility
+
+    func body(content: Content) -> some View {
+        if DemoDriver.showsAllColumns {
+            content.navigationSplitViewStyle(.balanced)
+        } else {
+            content
+        }
+    }
+}
+#endif
