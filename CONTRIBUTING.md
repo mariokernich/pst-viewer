@@ -15,7 +15,7 @@ pnpm lint && pnpm typecheck && pnpm test     # desktop app and website
 cargo fmt --all && cargo clippy --workspace --all-targets -- -D warnings && cargo test --workspace
 ```
 
-For the native apps, build and test in Xcode (`apps/ios`) or with `./gradlew assembleDebug lint test` (`apps/android`).
+For the native apps, build and test in Xcode (`apps/ios`) or with `./gradlew assembleDebug lint test` (`apps/android`). Check visible changes as described in [Testing the interface](docs/ui-testing.md).
 
 Principles that every change must keep:
 

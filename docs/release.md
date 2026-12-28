@@ -26,21 +26,33 @@ PST Viewer is released from the `main` branch of [mariokernich/pst-viewer](https
 | `PST-Viewer-linux-x86_64.AppImage`, `PST-Viewer-linux-amd64.deb` | Linux |
 | `PST-Viewer-android.apk` | Linux (only with a signing key, see below) |
 
+The same run uploads the iPhone, iPad and Mac App Store builds to App Store Connect and keeps the Android App Bundle for Google Play as the artifact `google-play-bundle` (see [store-release.md](store-release.md)). None of them is submitted for review automatically.
+
 The names carry no version, so `https://github.com/mariokernich/pst-viewer/releases/latest/download/<asset>` always points to the newest build (the website uses these links). The first release is `1.0.0` (`initial-version` in `release-please-config.json`).
 
 `Cargo.lock` still lists the previous version of the workspace crates after a release; the next `cargo build` updates it, commit it with the next change.
+
+### Store builds before a release
+
+To test the store versions before the release pull request is merged, build them from any branch with the version of the next release:
+
+```bash
+gh workflow run release.yml --ref <branch> -f store-version=1.1.0
+```
+
+This run creates no tag and no GitHub release. It uploads the Apple builds to App Store Connect (TestFlight) and keeps the bundle for Google Play. Google Play takes every version code only once: if a bundle of this version was already uploaded, the release needs the next patch version.
 
 ## One-time repository settings
 
 - **Settings → Actions → General → Workflow permissions:** "Read and write permissions" and **"Allow GitHub Actions to create and approve pull requests"** (release-please needs both).
 - **Settings → Pages → Build and deployment → Source: GitHub Actions.**
-- **Secret `RELEASE_PLEASE_TOKEN`:** a fine-grained personal access token for this repository with *Contents* and *Pull requests* read/write. With it, the release pull request is opened by you, so its squash commit is authored by you (with the default `GITHUB_TOKEN` it would be `github-actions[bot]`), and CI runs on it. Merge release pull requests with **Squash and merge**.
+- **Secret `RELEASE_PLEASE_TOKEN`:** a fine-grained personal access token for this repository with *Contents* and *Pull requests* read/write. With it, the release pull request is opened by you, so its squash commit is authored by you (with the default `GITHUB_TOKEN` it would be `github-actions[bot]`), and CI runs on it. Merge release pull requests with **Squash and merge**. When the token has expired, the workflows *Release* and *Update actions* fail with "could not read Username for 'https://github.com'": create a new one and replace the secret.
 
 ## Secrets (Settings → Secrets and variables → Actions)
 
-All of them are optional. Without them the desktop builds are unsigned and the APK is skipped.
+All of them are optional. Without them the desktop builds are unsigned and the Android builds are skipped.
 
-### Android (required for the APK)
+### Android (required for the APK and the bundle)
 
 The APK must always be signed with the same key, otherwise users cannot install updates. Create the key once and keep a backup outside the repository:
 
@@ -55,7 +67,7 @@ keytool -genkeypair -v -keystore pst-viewer-release.jks -alias pst-viewer -keyal
 | `ANDROID_KEY_ALIAS` | `pst-viewer` |
 | `ANDROID_KEY_PASSWORD` | key password |
 
-Google Play uses its own app signing; the upload key can be the same key or a separate one (see [store-release.md](store-release.md)).
+Google Play signs the app itself (Play App Signing); this key is also the upload key of the bundle.
 
 ### macOS signing and notarization
 

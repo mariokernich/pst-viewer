@@ -1,6 +1,6 @@
 # Store release guide
 
-PST Viewer is free and open source (MIT). Besides the downloads on [GitHub Releases](release.md), it can be offered **free of charge** in four stores. There are no in-app purchases, subscriptions, ads, accounts or tracking.
+PST Viewer is free and open source (MIT). Besides the downloads on [GitHub Releases](release.md), it is **free of charge** in the App Store (iPhone, iPad and Mac) and on Google Play; the Microsoft Store is still to come. There are no in-app purchases, subscriptions, ads, accounts or tracking.
 
 | Store | App | Package | Identifier | Build |
 | --- | --- | --- | --- | --- |
@@ -11,11 +11,18 @@ PST Viewer is free and open source (MIT). Besides the downloads on [GitHub Relea
 
 The native apps need the Rust core first: `crates/core/scripts/build-ios.sh` and `crates/core/scripts/build-android.sh`.
 
-## Decisions to make before the first submission
+## Updates
+
+The [release workflow](release.md) builds and signs all packages:
+
+- **App Store and Mac App Store:** the builds are uploaded and appear in TestFlight. In App Store Connect, add the new version for iOS and for macOS, fill in "What's New" (de, en), select the build, answer new questions of the age rating, then *Add for Review*.
+- **Google Play:** download the artifact `google-play-bundle` of the run (`gh run download <run id> -n google-play-bundle`), then Play Console → Test and release → Production (or a testing track) → Create new release → upload the `.aab`, add the release notes and send it for review.
+
+## Decisions made for the first submission
 
 1. **One App Store record for Mac and iPhone/iPad.** The Mac app and the iOS app share the bundle id `de.kernich.pstviewer`, so they belong to one App Store Connect record (*universal purchase*). For a free app this is the simplest setup: one listing, one set of ratings.
 2. **Developer name.** Stores show the developer name publicly (individual: your legal name; company: the company name, needs a D-U-N-S number at Apple and Google).
-3. **Legal pages.** The website's legal notice and privacy policy (`apps/web/src/content/legal.tsx`) still contain TODO markers. All stores require a privacy policy URL; the EU requires trader contact details (below).
+3. **Legal pages.** All stores require a privacy policy URL (`apps/web/src/content/legal.tsx`); the EU requires trader contact details (below).
 
 ## Accounts and fees
 
@@ -26,7 +33,7 @@ The native apps need the Rust core first: `crates/core/scripts/build-ios.sh` and
 | Microsoft Store | Partner Center (individual or company) | free for individual developers (since September 2025), 99 USD once for companies |
 
 - **EU Digital Services Act:** Apple and Google ask every developer whether they act as a *trader*. A free, non-commercial open-source app can usually be declared as non-trader, then no address is published. Check this for your situation.
-- **Google Play, new personal accounts:** personal developer accounts created after 13 November 2023 need a closed test with at least 12 testers opted in for 14 days before they can apply for production access. Organization accounts are exempt. Plan this in.
+- **Google Play, new personal accounts:** personal developer accounts created after 13 November 2023 need a closed test with at least 12 testers opted in for 14 days before they can apply for production access. Organization accounts, like the one PST Viewer is published with, are exempt.
 
 ## Price
 
@@ -44,8 +51,14 @@ All apps work offline on the user's device. Nothing is collected, transmitted or
 | Privacy policy URL | `https://<domain>/en/privacy` and `/de/datenschutz` |
 | Export compliance (Apple) | No non-exempt encryption (`ITSAppUsesNonExemptEncryption = NO` is set) |
 | Age rating | 4+ (Apple), "Everyone" via IARC (Google, Microsoft); the app shows the user's own files |
-| Network access | Only remote images the user allows for a single message, and links the user taps (system browser) |
+| Network access | Remote images the user allows for a single message, links the user taps (system browser), and the store's own rating dialog; the desktop downloads from GitHub also look for updates |
 | Ads, tracking, accounts | none |
+
+### Rating dialog
+
+The iPhone, iPad and Android apps ask for a rating with the dialog of the store (`requestReview`, Google Play In-App Review): at the earliest three days after the first start and after three opened archives, at most once per version, and only on the start screen after two calm seconds. The stores decide whether the dialog appears and limit how often. The app learns neither whether it appeared nor what was rated, and it never asks "Do you like the app?" first, which both stores forbid. The settings also hold a link to the store page. The desktop app has a menu item instead of a dialog, in the Mac App Store version only.
+
+On Android, the dialog comes from Google Play services: the app itself sends nothing, so the answers about data safety stay the same. The policy lives in `ReviewPrompt.swift` and `ReviewPrompt.kt`; change both when you change one.
 
 ## Review notes (paste into each store)
 
@@ -81,7 +94,7 @@ Sandbox notes: the app may read files the user picked (open dialog, drag & drop,
 
 1. Create the app in Play Console as **free app**, default language German.
 2. Signing: enroll in Play App Signing; create an upload key (`keytool -genkeypair -v -keystore upload.jks -alias upload -keyalg RSA -keysize 4096 -validity 10000`) and configure it as described in `apps/android/README.md` (never commit the keystore or passwords).
-3. `./gradlew bundleRelease` in `apps/android` → upload `app/build/outputs/bundle/release/app-release.aab` to a closed test track first (12 testers for 14 days for new personal accounts), then apply for production access.
+3. `./gradlew bundleRelease` in `apps/android` → upload `app/build/outputs/bundle/release/app-release.aab` (or take the bundle of the release workflow, see *Updates*).
 4. App content: privacy policy, ads (none), app access (no login), content rating (IARC), target audience (adults), data safety (no data collected), news app (no).
 
 ## Screenshots
@@ -91,6 +104,7 @@ Use the fictional demo mailbox (`tools/demo-data/make-demo-archive.py`) for ever
 | Store | Required sizes (portrait unless noted) |
 | --- | --- |
 | App Store, iPhone | 6.9" display: 1320 × 2868 (or 1290 × 2796) |
+| App Store, iPhone Duo | outer display 1398 × 2034, inner display 2853 × 2007 (landscape); required from April 2027 for apps built with the iOS 27.1 SDK, and they add the iPhone Duo badge to the product page |
 | App Store, iPad | 13" display: 2064 × 2752 (or 2048 × 2732) |
 | Mac App Store | 2880 × 1800, 2560 × 1600, 1440 × 900 or 1280 × 800 (landscape) |
 | Google Play | phone: 2–8 screenshots, 16:9 or 9:16, min. 1080 px recommended; 7" and 10" tablets; feature graphic 1024 × 500 |
@@ -186,9 +200,10 @@ Microsoft and Outlook are trademarks of the Microsoft group of companies. PST Vi
 
 ## Release checklist
 
-- [ ] Version numbers come from release-please (see [release.md](release.md)); raise the iOS build number `CURRENT_PROJECT_VERSION` for every upload
-- [ ] Tests: `pnpm test`, `cargo test -p pst-viewer-core`, iOS and Android builds
-- [ ] Website: legal pages completed, store links in `apps/web/src/lib/site.ts`
+- [ ] Version and build numbers come from the release workflow (see [release.md](release.md)); set `CURRENT_PROJECT_VERSION` only for uploads from Xcode
+- [ ] Tests: `pnpm test`, `cargo test -p pst-viewer-core`, iOS and Android builds and tests
+- [ ] Interface checked as described in [ui-testing.md](ui-testing.md)
+- [ ] Website: texts and store links in `apps/web/src/lib/site.ts`
 - [ ] Sandboxed Mac build tested (see above)
 - [ ] Screenshots and listing texts in all stores (de + en)
 - [ ] Price *free*, privacy answers, age rating, review notes with the demo mailbox
