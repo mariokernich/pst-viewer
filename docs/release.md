@@ -69,7 +69,7 @@ keytool -genkeypair -v -keystore pst-viewer-release.jks -alias pst-viewer -keyal
 | `ANDROID_KEY_ALIAS` | `pst-viewer` |
 | `ANDROID_KEY_PASSWORD` | key password |
 
-Google Play signs the app itself (Play App Signing); this key is also the upload key of the bundle.
+Google Play signs the app itself (Play App Signing); this key is also the upload key of the bundle. If Play Console rejects a bundle because of the wrong key, compare the fingerprint under App signing → Upload key; an upload key reset there takes the certificate of this key (`keytool -export -rfc -keystore pst-viewer-release.jks -alias pst-viewer -file upload_certificate.pem`).
 
 ### macOS signing and notarization
 
