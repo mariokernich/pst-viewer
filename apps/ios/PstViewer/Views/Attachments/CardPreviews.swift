@@ -61,6 +61,7 @@ private struct EventCard: View {
                     row("person") {
                         Text("Organizer").foregroundStyle(.secondary) + Text(verbatim: ": " + People.displayAddress(name: organizer.name, email: organizer.email))
                     }
+                    .withoutHyphenation()
                 }
                 if !event.attendees.isEmpty {
                     row("person.2") {
@@ -71,6 +72,7 @@ private struct EventCard: View {
                             }
                         }
                     }
+                    .withoutHyphenation()
                 }
             }
             .font(.subheadline)

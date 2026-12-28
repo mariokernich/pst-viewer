@@ -58,6 +58,7 @@ struct MessageHeaderView: View {
             PersonMenu(name: detail.from.name, email: detail.from.email, terms: terms, isSender: true)
             if !detail.from.email.isEmpty, detail.from.email != detail.from.name, !detail.from.name.isEmpty {
                 Text(AttributedString(detail.from.email, highlighting: terms))
+                    .withoutHyphenation()
                     .font(.footnote)
                     .foregroundStyle(.secondary)
                     .textSelection(.enabled)

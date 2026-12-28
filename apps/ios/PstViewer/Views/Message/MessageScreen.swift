@@ -55,16 +55,19 @@ struct MessageScreen: View {
             if case let .loaded(detail) = phase {
                 let hasBoth = detail.hasHTMLContent && !detail.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
                 if hasBoth, sizeClass != .compact {
-                    // On its own: sharing one glass capsule with the buttons, the control sticks out of it.
                     if #available(iOS 26.0, *) { ToolbarSpacer(.fixed, placement: .topBarTrailing) }
                     ToolbarItem(placement: .topBarTrailing) { bodyModePicker }
+                        .withoutSharedGlass()
                     if #available(iOS 26.0, *) { ToolbarSpacer(.fixed, placement: .topBarTrailing) }
                 }
-                ToolbarItemGroup(placement: sizeClass == .compact ? .bottomBar : .topBarTrailing) {
-                    if sizeClass == .compact {
-                        if hasBoth { bodyModePicker }
-                        Spacer()
+                if sizeClass == .compact {
+                    if hasBoth {
+                        ToolbarItem(placement: .bottomBar) { bodyModePicker }
+                            .withoutSharedGlass()
                     }
+                    ToolbarItem(placement: .bottomBar) { Spacer() }
+                }
+                ToolbarItemGroup(placement: sizeClass == .compact ? .bottomBar : .topBarTrailing) {
                     Button("Headers", systemImage: "chevron.left.forwardslash.chevron.right") {
                         mailbox.presentedHeaders = MessageHeaders(id: detail.messageRef, text: detail.headers)
                     }

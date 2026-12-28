@@ -40,6 +40,15 @@ extension ToolbarContent {
             self
         }
     }
+
+    /// For controls that draw a capsule of their own, such as a segmented picker.
+    @ToolbarContentBuilder func withoutSharedGlass() -> some ToolbarContent {
+        if #available(iOS 26.0, *) {
+            sharedBackgroundVisibility(.hidden)
+        } else {
+            self
+        }
+    }
 }
 
 extension GeometryProxy {
