@@ -1,14 +1,20 @@
 #!/usr/bin/env python3
 """Creates a fictional demo mailbox for tests, app screenshots and store listings.
 
-    tools/demo-data/make-demo-archive.py [--lang de|en] [output directory]
+    tools/demo-data/make-demo-archive.py [--lang de|en] [--data STATE] [output directory]
 
 Writes "Demo-Postfach.mbox" ("Demo-Mailbox.mbox" in English) (Google Takeout style with labels, read/starred
 state, HTML mails, inline images and PDF, PNG, ICS, VCF, CSV and EML
 attachments; dates relative to today) and a folder "Demo-Ordner" with .eml
 files ("Demo-Folder"). All people, companies and addresses are made up.
+
+STATE is one of the data states of docs/ui-testing.md and defaults to normal:
+worst (values that try to break the interface), empty (no message), one (a
+single message) and many (20,000 messages in 200 folders). These write a
+single file named after the state, for example "Demo-worst.mbox".
 """
 
+import argparse
 import datetime as dt
 import email.utils
 import struct
@@ -18,13 +24,12 @@ from email.message import EmailMessage
 from email.policy import SMTP
 from pathlib import Path
 
-ARGS = sys.argv[1:]
-LANG = "de"
-if ARGS[:1] == ["--lang"] and len(ARGS) > 1:
-    LANG, ARGS = ARGS[1], ARGS[2:]
-if LANG not in ("de", "en"):
-    sys.exit("--lang must be de or en")
-OUT = Path(ARGS[0] if ARGS else "demo-archive")
+PARSER = argparse.ArgumentParser(description="Creates a fictional demo mailbox.")
+PARSER.add_argument("--lang", choices=("de", "en"), default="de")
+PARSER.add_argument("--data", choices=("normal", "worst", "empty", "one", "many"), default="normal")
+PARSER.add_argument("out", nargs="?", type=Path, default=Path("demo-archive"), metavar="output directory")
+ARGS = PARSER.parse_args()
+LANG, OUT = ARGS.lang, ARGS.out
 ME = ("Mario Beispiel", "mario@beispiel-mail.de") if LANG == "de" else ("Alex Morgan", "alex@example-mail.com")
 NOW = dt.datetime.now().astimezone().replace(second=0, microsecond=0)
 
@@ -314,6 +319,63 @@ def build_en() -> list[EmailMessage]:
     return messages
 
 
+def build_worst() -> list[EmailMessage]:
+    """One attack on the interface per message, see docs/ui-testing.md."""
+    inbox, unread, star, read = ("Posteingang", "Ungelesen", "Markiert", "Geöffnet") if LANG == "de" else ("Inbox", "Unread", "Starred", "Opened")
+    long_words = ("Maximiliane von Hohenlohe-Langenburg und Partner Rechtsanwaltsgesellschaft", "maximiliane.hohenlohe-langenburg@rechtsanwaltsgesellschaft.example.com")
+    long_word = "Donaudampfschifffahrtselektrizitätenhauptbetriebswerkbauunterbeamtengesellschaft"
+    one_word = (long_word, "w" * 60 + "@example.com")
+    plain = ("Alex", "alex@example.com")
+    text = ["Lorem ipsum dolor sit amet, consetetur sadipscing elitr."]
+    note = ("n.txt", b"x", "text/plain")
+    deep = "/".join(["Ebene 1 mit einem ziemlich langen Ordnernamen"] + [f"Ebene {n}" for n in range(2, 9)])
+
+    def mail(sender, subject, when, labels=(unread,), body=None, **more):
+        return message(sender, more.pop("to", [ME]), subject, when, body or text, [inbox, *labels], signature="–", **more)
+
+    messages = [
+        mail(long_words, "Sehr lange Betreffzeile mit Leerzeichen " * 6, at(0, 9), (unread, star), important=True, attachments=[("Protokoll der ausserordentlichen Gesellschafterversammlung vom 12. September Entwurf 3 final.pdf", pdf("Protokoll", ["Entwurf"]), "application/pdf")]),
+        mail(one_word, "W" * 80, at(0, 8), (unread, star), attachments=[(long_word * 2 + ".pdf", pdf("W", ["W"]), "application/pdf")]),
+        mail(plain, "", at(0, 7)),
+        mail(("", "a@example.com"), "?", at(0, 6), body=["."]),
+        mail(plain, "40 Empfänger, 24 Anhänge", at(0, 5), to=[(f"{long_words[0]} {n}", f"empfaenger{n}@example.com") for n in range(40)], cc=[(f"Kopie {n}", f"kopie{n}@example.com") for n in range(25)], attachments=[(f"Anhang Nummer {n}.txt", b"x" * n * 997, "text/plain") for n in range(24)]),
+        mail(("🦊 Fox", "fox@example.com"), "👩🏽‍💻 🏳️‍🌈 🇩🇪 Emoji zuerst", at(1, 23, 59)),
+        mail(("王秀英", "wang@example.com"), "日本語の件名はスペースがないので改行できませんがとても長いですから途中で切れるはずです", at(1, 0, 1)),
+        mail(("محمد العربي", "arabic@example.com"), "عرض أسعار رقم 2026-1043 بقيمة 1.190,00 يورو", at(2, 12), body=["مرحبا، تجدون عرض الأسعار مرفقا."], attachments=[("عرض أسعار 2026.pdf", pdf("Offer", ["1"]), "application/pdf")]),
+        mail(("Đặng Thị Ngọc Hân", "han@example.com"), "Z̤͔a̴l̷g̸o̵ và dấu tiếng Việt chồng lên nhau", at(3, 12)),
+        mail(("<b>bold</b>", "code@example.com"), "<script>alert(1)</script> &amp; **stars** {{name}} %s %1$s", at(4, 12), body=["&lt;b&gt;bold&lt;/b&gt; &amp;amp; **stars**"], attachments=[("<b>&amp;.txt", b"x", "text/plain")]),
+        mail(plain, "  Leerzeichen   davor, dazwischen   und danach  ", at(5, 12)),
+        *[mail(plain, "Fünfmal derselbe Betreff", at(6, 12, n), (read,)) for n in range(5)],
+        mail(plain, "1. Januar 1970", dt.datetime(1970, 1, 1, tzinfo=dt.timezone.utc), (read,)),
+        mail(plain, "Ein Datum in der Zukunft", dt.datetime(2099, 12, 31, 23, 59, tzinfo=dt.timezone.utc), (read,)),
+        mail(plain, "Leerer Anhang, ohne Endung, ohne Namen", at(7, 12), (read,), attachments=[("leer.pdf", b"", "application/pdf"), ("OHNE_ENDUNG", b"x", "application/octet-stream"), ("kaputt.png", b"not a picture", "image/png")]),
+        mail(plain, "Sehr breites und sehr hohes Bild", at(8, 12), (read,), attachments=[("breit.png", png(4000, 200, (74, 92, 255), (122, 92, 255)), "image/png"), ("hoch.png", png(200, 4000, (74, 92, 255), (122, 92, 255)), "image/png")]),
+        mail(plain, "Breite Tabelle und langer Link", at(9, 12), (read,), body=["https://example.com/" + "pfad/" * 80, "<table border=1><tr>" + "".join(f"<td>Spalte&nbsp;{n}</td>" for n in range(30)) + "</tr></table>"]),
+        mail(plain, "Sehr lange Nachricht", at(10, 12), (read,), body=text * 400),
+        mail(plain, "Tiefer Ordner", at(11, 12), (read, deep), attachments=[note]),
+        mail(plain, "Ordner ohne Leerzeichen", at(12, 12), (read, long_word)),
+        mail(plain, "Ordner in anderer Schrift", at(13, 12), (read, "🦊 Füchse", "محمد", "<b>bold</b>")),
+    ]
+    return messages
+
+
+def write_many(path: Path, count: int = 20_000, folders: int = 200) -> None:
+    """Fills one template per message; building each with EmailMessage takes minutes."""
+    people = list((PEOPLE if LANG == "de" else PEOPLE_EN).values())
+    title, folder = ("Nachricht", "Ordner") if LANG == "de" else ("Message", "Folder")
+    with path.open("w", encoding="utf-8") as out:
+        for n in range(count):
+            name, address = people[n % len(people)]
+            when = NOW - dt.timedelta(minutes=71 * n)
+            out.write(
+                f"From demo@example.com {when:%a %b %d %H:%M:%S %Y}\n"
+                f"From: {email.utils.formataddr((name, address))}\nTo: {email.utils.formataddr(ME)}\n"
+                f"Subject: {title} {n + 1}\nDate: {email.utils.format_datetime(when)}\n"
+                f"Message-ID: <{n}@example.com>\nX-Gmail-Labels: {folder} {n % folders + 1}\n"
+                f"Content-Type: text/plain; charset=utf-8\n\n{title} {n + 1}\n\n"
+            )
+
+
 def write_mbox(messages: list[EmailMessage], path: Path) -> None:
     with path.open("wb") as out:
         for msg in messages:
@@ -327,6 +389,15 @@ def write_mbox(messages: list[EmailMessage], path: Path) -> None:
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     english = LANG == "en"
+    if ARGS.data != "normal":
+        path = OUT / f"Demo-{ARGS.data}.mbox"
+        if ARGS.data == "many":
+            write_many(path)
+        else:
+            states = {"worst": build_worst, "empty": list, "one": lambda: (build_en() if english else build())[:1]}
+            write_mbox(states[ARGS.data](), path)
+        print(f"{path} written")
+        return
     messages = build_en() if english else build()
     write_mbox(messages, OUT / ("Demo-Mailbox.mbox" if english else "Demo-Postfach.mbox"))
     folder = OUT / ("Demo-Folder" if english else "Demo-Ordner")

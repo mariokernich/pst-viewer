@@ -28,6 +28,8 @@ fs.writeFileSync(path.join(root, 'build/entitlements.mas.plist'), template.repla
 
 builder
   .build({
+    // The store distributes the package; on CI electron-builder would ask for a GitHub token.
+    publish: 'never',
     projectDir: root,
     mac: ['mas'],
     universal: true,

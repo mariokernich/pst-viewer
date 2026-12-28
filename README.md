@@ -58,13 +58,13 @@ PST Viewer is free and open source. Downloads for every release are on the [rele
 | Windows (ARM64) | [PST-Viewer-windows-arm64-setup.exe](https://github.com/mariokernich/pst-viewer/releases/latest/download/PST-Viewer-windows-arm64-setup.exe) |
 | Linux (AppImage) | [PST-Viewer-linux-x86_64.AppImage](https://github.com/mariokernich/pst-viewer/releases/latest/download/PST-Viewer-linux-x86_64.AppImage) |
 | Linux (Debian, Ubuntu) | [PST-Viewer-linux-amd64.deb](https://github.com/mariokernich/pst-viewer/releases/latest/download/PST-Viewer-linux-amd64.deb) |
-| Android | [PST-Viewer-android.apk](https://github.com/mariokernich/pst-viewer/releases/latest/download/PST-Viewer-android.apk) |
-| iPhone and iPad | App Store (coming soon) or [build it yourself](apps/ios/README.md) |
+| Android | [Google Play](https://play.google.com/store/apps/details?id=de.kernich.pstviewer) or [PST-Viewer-android.apk](https://github.com/mariokernich/pst-viewer/releases/latest/download/PST-Viewer-android.apk) |
+| iPhone and iPad | [App Store](https://apps.apple.com/app/id6820516765) or [build it yourself](apps/ios/README.md) |
 
 > [!NOTE]
 > The Mac version is signed and notarized by Apple. The Windows installer is not code-signed yet: choose **More info → Run anyway** in the SmartScreen dialog on the first launch.
 
-Free versions in the Mac App Store, Microsoft Store, App Store and Google Play are in preparation.
+The Mac version is also free in the [Mac App Store](https://apps.apple.com/app/id6820516765). A version for the Microsoft Store is in preparation.
 
 ## Supported formats
 
@@ -89,7 +89,7 @@ This monorepo contains all parts of the product:
 | [`apps/web`](apps/web) | Website with documentation (DE/EN), hosted on GitHub Pages | Next.js |
 | [`crates/vendor/outlook-pst`](crates/vendor/outlook-pst) | Microsoft's PST crate with small patches ([PATCHES.md](crates/vendor/outlook-pst/PATCHES.md)) | Rust |
 | [`tools/demo-data`](tools/demo-data) | Generator for fictional demo mailboxes (tests, screenshots) | Python |
-| [`docs`](docs) | [Release process](docs/release.md), [store guide](docs/store-release.md), screenshots | |
+| [`docs`](docs) | [Release process](docs/release.md), [store guide](docs/store-release.md), [testing the interface](docs/ui-testing.md), screenshots | |
 
 The desktop app has its own TypeScript engine (`apps/desktop/src/worker`); the Rust core is a port of it, so search syntax, filters and results behave the same everywhere.
 

@@ -26,7 +26,13 @@ val appVersionCode = appVersion.split(".").map(String::toInt).let { (major, mino
 
 android {
     namespace = "de.kernich.pstviewer"
-    compileSdk = 37
+    // Compose 1.13 needs the 37.1 APIs or later.
+    compileSdk {
+        version = release(37) { minorApiLevel = 2 }
+    }
+    // Strips the symbols from the native libraries; keep in step with the NDK in
+    // .github/workflows/release.yml.
+    ndkVersion = "30.0.16248370"
 
     defaultConfig {
         applicationId = "de.kernich.pstviewer"
@@ -138,6 +144,7 @@ dependencies {
     implementation(libs.compose.ui)
     implementation(libs.compose.ui.tooling.preview)
     implementation(libs.kotlinx.coroutines.android)
+    implementation(libs.play.review)
     implementation(libs.jna) { artifact { type = "aar" } }
     debugImplementation(libs.compose.ui.tooling)
     testImplementation(libs.junit)

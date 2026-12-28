@@ -5,7 +5,7 @@
   "description": "PST Viewer – read-only viewer for Outlook PST, MSG, EML and MBOX files: desktop, mobile apps and website.",
   "author": "Mario Kernich <mario@kernich.de>",
   "license": "MIT",
-  "packageManager": "pnpm@12.6.0",
+  "packageManager": "pnpm@12.31.0",
   "engines": {
     "node": ">=22"
   },
@@ -18,6 +18,6 @@
     "lint": "turbo run lint"
   },
   "devDependencies": {
-    "turbo": "^2.11.7"
+    "turbo": "^2.11.17"
   }
 }

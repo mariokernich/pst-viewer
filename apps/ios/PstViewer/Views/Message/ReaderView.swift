@@ -1,3 +1,4 @@
+import GameController
 import PstViewerCore
 import SwiftUI
 
@@ -26,7 +27,7 @@ struct ReaderView: View {
 
 /// Shown in the reading column while no message is selected.
 private struct NoSelectionView: View {
-    @Environment(\.horizontalSizeClass) private var sizeClass
+    @State private var hasKeyboard = GCKeyboard.coalesced != nil
 
     var body: some View {
         ContentUnavailableView {
@@ -34,7 +35,7 @@ private struct NoSelectionView: View {
         } description: {
             Text("Select a message from the list to read it here.")
         } actions: {
-            if sizeClass == .regular {
+            if hasKeyboard {
                 Grid(alignment: .leading, horizontalSpacing: 12, verticalSpacing: 6) {
                     shortcut("↑ ↓", String(localized: "Previous message") + " / " + String(localized: "Next message"))
                     shortcut("⌘ F", String(localized: "Search"))
@@ -44,6 +45,8 @@ private struct NoSelectionView: View {
                 .foregroundStyle(.secondary)
             }
         }
+        .onReceive(NotificationCenter.default.publisher(for: .GCKeyboardDidConnect)) { _ in hasKeyboard = true }
+        .onReceive(NotificationCenter.default.publisher(for: .GCKeyboardDidDisconnect)) { _ in hasKeyboard = GCKeyboard.coalesced != nil }
     }
 
     private func shortcut(_ keys: String, _ action: String) -> some View {

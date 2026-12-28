@@ -12,7 +12,7 @@ export const landingDe: LandingContent = {
     subtitle:
       'PST Viewer öffnet PST-, MSG-, EML- und MBOX-Dateien in Sekunden, findet jede Nachricht per Volltextsuche und zeigt Anhänge direkt in der Vorschau – streng schreibgeschützt und vollständig auf Ihrem Gerät.',
     secondaryCta: 'Quellcode auf GitHub',
-    availability: 'Für Mac, Windows, Linux und Android · iPhone & iPad folgen',
+    availability: 'Für Mac, Windows, Linux, Android, iPhone & iPad',
     trust: [
       'Nur lesend – Dateien bleiben unverändert',
       '100 % lokal – kein Upload',
@@ -179,24 +179,24 @@ export const landingDe: LandingContent = {
     eyebrow: 'Plattformen',
     title: 'Ein Viewer für alle Ihre Geräte.',
     subtitle:
-      'Die Desktop-App gibt es für Mac, Windows und Linux, die Android-App als APK – alles kostenlos über GitHub. Die Apps für iPhone und iPad folgen im App Store.',
+      'Auf Mac, Windows und Linux, auf iPhone, iPad und Android – überall kostenlos, aus dem Store oder direkt von GitHub.',
     badgeAvailable: 'Zum Download',
-    badgeAndroid: 'APK zum Download',
-    badgeComingSoon: 'Demnächst',
+    badgeAndroid: 'Bei Google Play',
+    badgeIos: 'Im App Store',
     downloadsLink: 'Zu den Downloads',
     items: {
       desktop: {
         title: 'Mac, Windows & Linux',
-        text: 'Die Desktop-App für macOS (Apple Silicon und Intel), Windows (x64 und ARM64) und Linux (AppImage und .deb) – direkt von GitHub. Mac App Store und Microsoft Store folgen als zusätzlicher, ebenfalls kostenloser Weg.',
+        text: 'Die Desktop-App für macOS (Apple Silicon und Intel), Windows (x64 und ARM64) und Linux (AppImage und .deb) – direkt von GitHub. Für den Mac gibt es sie ebenso kostenlos im Mac App Store, der Microsoft Store folgt.',
       },
       ios: {
         title: 'iPhone & iPad',
-        text: 'Mit demselben Funktionsumfang – demnächst kostenlos im App Store. Bis dahin können Sie die App mit Xcode selbst aus dem Quellcode bauen.',
+        text: 'Mit demselben Funktionsumfang – kostenlos im App Store, ohne In-App-Käufe. Wer möchte, baut die App mit Xcode selbst aus dem Quellcode.',
         sourceLink: 'Aus dem Quellcode bauen',
       },
       android: {
         title: 'Android',
-        text: 'Mit demselben Funktionsumfang für Smartphones und Tablets – jetzt als APK von GitHub, später auch über Google Play.',
+        text: 'Mit demselben Funktionsumfang für Smartphones und Tablets – kostenlos bei Google Play oder als APK von GitHub.',
       },
     },
   },
@@ -263,7 +263,7 @@ export const landingDe: LandingContent = {
     subtitle:
       'Alle Versionen kommen direkt aus den GitHub Releases – ohne Konto, ohne Umweg. Wählen Sie die passende Datei für Ihr Gerät.',
     allReleases: 'Alle Releases & Changelog',
-    iosText: 'Demnächst kostenlos im App Store. Bis dahin lässt sich die App mit Xcode aus dem Quellcode bauen.',
+    iosText: 'Kostenlos im App Store für iPhone und iPad. Alternativ lässt sich die App mit Xcode aus dem Quellcode bauen.',
     iosSourceLink: 'Anleitung auf GitHub',
     unsignedTitle: 'Hinweis zum ersten Start',
     unsignedText:
@@ -272,8 +272,8 @@ export const landingDe: LandingContent = {
       { platform: 'Windows', text: 'Im SmartScreen-Fenster „Weitere Informationen“ → „Trotzdem ausführen“.' },
     ],
     unsignedLink: 'Installationsanleitung',
-    storesTitle: 'Bald auch in den Stores',
-    storesText: 'Zusätzlich zu GitHub erscheint PST Viewer in den App Stores – ebenfalls kostenlos.',
+    storesTitle: 'Auch in den Stores',
+    storesText: 'PST Viewer gibt es ebenso kostenlos in den App Stores, mit Updates über den Store. Der Microsoft Store folgt.',
   },
   faq: {
     eyebrow: 'FAQ',
@@ -336,7 +336,7 @@ export const landingDe: LandingContent = {
       {
         question: 'Gibt es PST Viewer auch für iPhone, iPad und Android?',
         answer:
-          'Die Android-App gibt es schon jetzt als APK auf GitHub, Google Play folgt. Die App für iPhone und iPad erscheint demnächst kostenlos im App Store; bis dahin können Sie sie mit Xcode aus dem Quellcode bauen. Beide bieten denselben Funktionsumfang wie die Desktop-App.',
+          'Ja. Die Android-App gibt es kostenlos bei Google Play oder als APK auf GitHub, die App für iPhone und iPad kostenlos im App Store. Beide bieten denselben Funktionsumfang wie die Desktop-App.',
       },
     ],
     more: 'Weitere Antworten finden Sie in der Dokumentation.',

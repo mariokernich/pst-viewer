@@ -8,6 +8,7 @@ import { folderIcon, folderName } from '@/lib/folders'
 import { formatNumber, formatShortDate, formatSize } from '@/lib/format'
 import { useApp } from '@/store'
 import { IconButton } from './ui/Button'
+import { FileName } from './ui/FileName'
 import { Menu, type MenuEntry } from './ui/Overlay'
 
 export function Sidebar({ width }: { width: number }) {
@@ -184,7 +185,7 @@ function StoreCard() {
   return (
     <div className="mx-2.5 mb-2 flex items-center gap-2.5 rounded-xl border border-line bg-surface/55 px-3 py-2.5 shadow-card">
       <div className="min-w-0 flex-1" title={`${store.filePath}\n${formatSize(store.fileSize)}${range ? `\n${range}` : ''}`}>
-        <div className="truncate text-[13px] font-semibold">{store.fileName}</div>
+        <FileName name={store.fileName} className="text-[13px] font-semibold" />
         <div className="mt-0.5 flex items-center gap-1.5 text-[11.5px] text-fg-muted">
           <Lock className="size-3 shrink-0" strokeWidth={2.2} aria-label={t('readOnly')} />
           <span className="truncate">

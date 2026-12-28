@@ -61,6 +61,7 @@ private struct EventCard: View {
                     row("person") {
                         Text("Organizer").foregroundStyle(.secondary) + Text(verbatim: ": " + People.displayAddress(name: organizer.name, email: organizer.email))
                     }
+                    .withoutHyphenation()
                 }
                 if !event.attendees.isEmpty {
                     row("person.2") {
@@ -71,6 +72,7 @@ private struct EventCard: View {
                             }
                         }
                     }
+                    .withoutHyphenation()
                 }
             }
             .font(.subheadline)
@@ -144,7 +146,7 @@ private struct ContactCardView: View {
                 Grid(alignment: .leadingFirstTextBaseline, horizontalSpacing: 14, verticalSpacing: 10) {
                     ForEach(Array(contact.fields.enumerated()), id: \.offset) { _, field in
                         GridRow {
-                            (Text(verbatim: field.kind.label) + Text(verbatim: field.typeLabel.map { " (\($0))" } ?? "").foregroundStyle(.tertiary))
+                            (Text(verbatim: field.kind.label) + Text(verbatim: field.typeLabel.map { " (\($0))" } ?? ""))
                                 .foregroundStyle(.secondary)
                             Text(verbatim: field.kind == .birthday ? Self.birthday(field.value) : field.value)
                                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -203,7 +205,6 @@ private struct WithSource<Content: View>: View {
                     showsSource.toggle()
                 }
                 .font(.footnote)
-                .foregroundStyle(.secondary)
                 if showsSource {
                     Text(verbatim: TextDecoding.string(from: data))
                         .font(.caption.monospaced())

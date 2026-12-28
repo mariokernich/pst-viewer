@@ -1,5 +1,5 @@
 import { Callout, DocLink, DownloadTable, Kbd, LegalLink, ShortcutTable, Steps, SyntaxTable } from '@/components/docs/prose'
-import { downloads, github } from '@/lib/site'
+import { downloads, github, stores } from '@/lib/site'
 import type { DocsContent } from './types'
 
 const locale = 'en'
@@ -62,8 +62,8 @@ export const docsEn: DocsContent = {
               </p>
               <DownloadTable locale={locale} />
               <p>
-                No account is needed, and the app does not ask for any personal data. The Mac App Store, Microsoft
-                Store, App Store and Google Play will follow as an additional option – free there, too (see{' '}
+                No account is needed, and the app does not ask for any personal data. It is free in the
+                Mac App Store, the App Store and on Google Play, too; the Microsoft Store will follow (see{' '}
                 <a href="#stores">Stores</a>).
               </p>
             </>
@@ -192,8 +192,8 @@ export const docsEn: DocsContent = {
           body: (
             <>
               <p>
-                The Android app runs on phones and tablets with Android 8.0 or newer. Until it is available on Google
-                Play, install the APK from GitHub:
+                The Android app runs on phones and tablets with Android 8.0 or newer. The easiest way is{' '}
+                <a href={stores.googlePlay.url}>Google Play</a>. Without Google Play, use the APK from GitHub:
               </p>
               <Steps>
                 <li>
@@ -206,7 +206,7 @@ export const docsEn: DocsContent = {
                   choose <strong>Install</strong>.
                 </li>
               </Steps>
-              <p>To update, install the newer APK over the existing app – your settings are kept.</p>
+              <p>Google Play updates the app by itself. If you use the APK, install the newer APK over the existing app – your settings are kept.</p>
             </>
           ),
         },
@@ -216,12 +216,11 @@ export const docsEn: DocsContent = {
           body: (
             <>
               <p>
-                The app for iPhone and iPad (iOS and iPadOS 17 or newer) is coming to the <strong>App Store</strong> for
-                free. Apple does not allow installing apps from other sources, so until then the only way is to build
-                the app yourself.
+                The app for iPhone and iPad (iOS and iPadOS 17 or newer) is free in the{' '}
+                <a href={stores.appStore.url}>App Store</a>.
               </p>
               <p>
-                With a Mac and Xcode, you can build PST Viewer from the source code and install it on your own device.
+                With a Mac and Xcode, you can also build PST Viewer from the source code and install it on your own device.
                 The <a href={github.iosSource}>instructions in the repository</a> describe the requirements and steps.
               </p>
             </>
@@ -244,7 +243,7 @@ export const docsEn: DocsContent = {
           body: (
             <>
               <p>
-                In addition to GitHub, PST Viewer is coming to the app stores – as a free app, without in-app purchases.
+                In addition to GitHub, PST Viewer is available in the app stores – as a free app, without in-app purchases.
               </p>
               <div className="table-wrap">
                 <table>
@@ -259,7 +258,9 @@ export const docsEn: DocsContent = {
                     <tr>
                       <td>Mac</td>
                       <td>Mac App Store</td>
-                      <td>Coming soon</td>
+                      <td>
+                        <a href={stores.macAppStore.url}>Available</a>
+                      </td>
                     </tr>
                     <tr>
                       <td>Windows</td>
@@ -269,12 +270,16 @@ export const docsEn: DocsContent = {
                     <tr>
                       <td>iPhone &amp; iPad</td>
                       <td>App Store</td>
-                      <td>Coming soon</td>
+                      <td>
+                        <a href={stores.appStore.url}>Available</a>
+                      </td>
                     </tr>
                     <tr>
                       <td>Android</td>
                       <td>Google Play</td>
-                      <td>Coming soon</td>
+                      <td>
+                        <a href={stores.googlePlay.url}>Available</a>
+                      </td>
                     </tr>
                   </tbody>
                 </table>
@@ -774,6 +779,18 @@ export const docsEn: DocsContent = {
           ),
         },
         {
+          id: 'updates',
+          title: 'Updates',
+          body: (
+            <p>
+              The desktop downloads from GitHub keep themselves up to date: at startup and every six hours they look for a
+              new release on GitHub, download it in the background and install it the next time you quit or restart. You
+              can also use <strong>Check for Updates…</strong> in the menu, or turn the automatic check off there. The
+              store versions are updated by the App Store, and the Linux .deb package by installing the new download.
+            </p>
+          ),
+        },
+        {
           id: 'open-source',
           title: 'Open source',
           body: (
@@ -851,8 +868,8 @@ export const docsEn: DocsContent = {
           title: 'Current status',
           body: (
             <p>
-              PST Viewer for Android is available now as an APK from GitHub; Google Play will follow. The app for iPhone
-              and iPad is coming to the App Store – until then, you can build it from source with Xcode. Both offer the
+              PST Viewer for Android is free on Google Play or as an APK from GitHub, and the app for iPhone and iPad is
+              free in the App Store. Both offer the
               same features as the desktop app. Installation steps are on the{' '}
               <DocLink locale={locale} id="installation" hash="android">
                 Installation
@@ -870,24 +887,28 @@ export const docsEn: DocsContent = {
                 <thead>
                   <tr>
                     <th scope="col">Device</th>
-                    <th scope="col">Available now</th>
                     <th scope="col">Store</th>
+                    <th scope="col">Alternative</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
                     <td>iPhone &amp; iPad (iOS 17+)</td>
                     <td>
+                      <a href={stores.appStore.url}>App Store</a>
+                    </td>
+                    <td>
                       <a href={github.iosSource}>Build from source</a> with Xcode
                     </td>
-                    <td>App Store – coming soon</td>
                   </tr>
                   <tr>
                     <td>Android (8.0+)</td>
                     <td>
+                      <a href={stores.googlePlay.url}>Google Play</a>
+                    </td>
+                    <td>
                       <a href={downloads.android.url}>APK from GitHub</a>
                     </td>
-                    <td>Google Play – coming soon</td>
                   </tr>
                 </tbody>
               </table>

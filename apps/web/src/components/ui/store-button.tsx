@@ -26,7 +26,7 @@ export function StoreButton({ storeId, locale, className }: { storeId: StoreId; 
     <>
       <Icon className="size-6 shrink-0" strokeWidth={1.75} aria-hidden="true" />
       <span className="flex min-w-0 flex-col items-start text-left leading-tight">
-        <span className="text-[11px] font-medium opacity-75">
+        <span className="text-[11px] font-medium opacity-90">
           {store.available ? t.prefix[storeId] : t.comingSoon}
         </span>
         <span className="text-[15px] font-semibold tracking-tight">{store.name}</span>

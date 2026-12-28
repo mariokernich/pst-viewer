@@ -1,5 +1,5 @@
 import { Callout, DocLink, DownloadTable, Kbd, LegalLink, ShortcutTable, Steps, SyntaxTable } from '@/components/docs/prose'
-import { downloads, github } from '@/lib/site'
+import { downloads, github, stores } from '@/lib/site'
 import type { DocsContent } from './types'
 
 const locale = 'de'
@@ -62,8 +62,8 @@ export const docsDe: DocsContent = {
               </p>
               <DownloadTable locale={locale} />
               <p>
-                Ein Konto ist nicht nötig, und die App fragt keine persönlichen Daten ab. Mac App Store, Microsoft Store,
-                App Store und Google Play folgen als zusätzlicher Weg – auch dort kostenlos (siehe{' '}
+                Ein Konto ist nicht nötig, und die App fragt keine persönlichen Daten ab. Auch im
+                Mac App Store, im App Store und bei Google Play ist sie kostenlos, der Microsoft Store folgt (siehe{' '}
                 <a href="#stores">Stores</a>).
               </p>
             </>
@@ -200,8 +200,8 @@ export const docsDe: DocsContent = {
           body: (
             <>
               <p>
-                Die Android-App läuft auf Smartphones und Tablets ab Android 8.0. Bis sie bei Google Play erscheint,
-                installieren Sie das APK von GitHub:
+                Die Android-App läuft auf Smartphones und Tablets ab Android 8.0. Am einfachsten installieren
+                Sie sie über <a href={stores.googlePlay.url}>Google Play</a>. Ohne Google Play nehmen Sie das APK von GitHub:
               </p>
               <Steps>
                 <li>
@@ -214,7 +214,7 @@ export const docsDe: DocsContent = {
                   installieren</strong>, und tippen Sie auf <strong>Installieren</strong>.
                 </li>
               </Steps>
-              <p>Für ein Update installieren Sie das neuere APK einfach über die vorhandene App – Ihre Einstellungen bleiben erhalten.</p>
+              <p>Google Play aktualisiert die App selbst. Haben Sie das APK genommen, installieren Sie für ein Update das neuere APK einfach über die vorhandene App – Ihre Einstellungen bleiben erhalten.</p>
             </>
           ),
         },
@@ -224,12 +224,11 @@ export const docsDe: DocsContent = {
           body: (
             <>
               <p>
-                Die App für iPhone und iPad (iOS und iPadOS ab Version 17) erscheint demnächst kostenlos im{' '}
-                <strong>App Store</strong>. Apple erlaubt keine Installation aus anderen Quellen – bis dahin bleibt nur,
-                die App selbst zu bauen.
+                Die App für iPhone und iPad (iOS und iPadOS ab Version 17) gibt es kostenlos im{' '}
+                <a href={stores.appStore.url}>App Store</a>.
               </p>
               <p>
-                Mit einem Mac und Xcode können Sie PST Viewer aus dem Quellcode bauen und auf Ihrem eigenen Gerät
+                Mit einem Mac und Xcode können Sie PST Viewer auch aus dem Quellcode bauen und auf Ihrem eigenen Gerät
                 installieren. Voraussetzungen und Schritte beschreibt die{' '}
                 <a href={github.iosSource}>Anleitung im Repository</a> (auf Englisch).
               </p>
@@ -253,7 +252,7 @@ export const docsDe: DocsContent = {
           body: (
             <>
               <p>
-                Zusätzlich zu GitHub erscheint PST Viewer in den App Stores – als kostenlose App ohne In-App-Käufe.
+                Zusätzlich zu GitHub gibt es PST Viewer in den App Stores – als kostenlose App ohne In-App-Käufe.
               </p>
               <div className="table-wrap">
                 <table>
@@ -268,7 +267,9 @@ export const docsDe: DocsContent = {
                     <tr>
                       <td>Mac</td>
                       <td>Mac App Store</td>
-                      <td>Demnächst</td>
+                      <td>
+                        <a href={stores.macAppStore.url}>Verfügbar</a>
+                      </td>
                     </tr>
                     <tr>
                       <td>Windows</td>
@@ -278,12 +279,16 @@ export const docsDe: DocsContent = {
                     <tr>
                       <td>iPhone &amp; iPad</td>
                       <td>App Store</td>
-                      <td>Demnächst</td>
+                      <td>
+                        <a href={stores.appStore.url}>Verfügbar</a>
+                      </td>
                     </tr>
                     <tr>
                       <td>Android</td>
                       <td>Google Play</td>
-                      <td>Demnächst</td>
+                      <td>
+                        <a href={stores.googlePlay.url}>Verfügbar</a>
+                      </td>
                     </tr>
                   </tbody>
                 </table>
@@ -798,6 +803,18 @@ export const docsDe: DocsContent = {
           ),
         },
         {
+          id: 'updates',
+          title: 'Updates',
+          body: (
+            <p>
+              Die Desktop-Downloads von GitHub halten sich selbst aktuell: Beim Start und danach alle sechs Stunden suchen
+              sie auf GitHub nach einer neuen Version, laden sie im Hintergrund herunter und installieren sie beim nächsten
+              Beenden oder Neustart. Über <strong>Nach Updates suchen …</strong> im Menü geht das auch sofort; dort lässt
+              sich die automatische Suche auch abschalten. Die Store-Versionen aktualisiert der App Store, das Linux-Paket (.deb) aktualisieren Sie mit dem neuen Download.
+            </p>
+          ),
+        },
+        {
           id: 'open-source',
           title: 'Open Source',
           body: (
@@ -877,9 +894,8 @@ export const docsDe: DocsContent = {
           title: 'Aktueller Stand',
           body: (
             <p>
-              PST Viewer für Android gibt es schon jetzt als APK auf GitHub, Google Play folgt. Die App für iPhone und
-              iPad erscheint demnächst im App Store – bis dahin können Sie sie mit Xcode aus dem Quellcode bauen. Beide
-              bieten denselben Funktionsumfang wie die Desktop-App. Die Installation ist unter{' '}
+              PST Viewer für Android gibt es kostenlos bei Google Play oder als APK auf GitHub, die App für iPhone und
+              iPad kostenlos im App Store. Beide bieten denselben Funktionsumfang wie die Desktop-App. Die Installation ist unter{' '}
               <DocLink locale={locale} id="installation" hash="android">
                 Installation
               </DocLink>{' '}
@@ -896,24 +912,28 @@ export const docsDe: DocsContent = {
                 <thead>
                   <tr>
                     <th scope="col">Gerät</th>
-                    <th scope="col">Schon jetzt</th>
                     <th scope="col">Store</th>
+                    <th scope="col">Alternative</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
                     <td>iPhone &amp; iPad (ab iOS 17)</td>
                     <td>
+                      <a href={stores.appStore.url}>App Store</a>
+                    </td>
+                    <td>
                       Mit Xcode <a href={github.iosSource}>aus dem Quellcode bauen</a>
                     </td>
-                    <td>App Store – demnächst</td>
                   </tr>
                   <tr>
                     <td>Android (ab 8.0)</td>
                     <td>
+                      <a href={stores.googlePlay.url}>Google Play</a>
+                    </td>
+                    <td>
                       <a href={downloads.android.url}>APK von GitHub</a>
                     </td>
-                    <td>Google Play – demnächst</td>
                   </tr>
                 </tbody>
               </table>

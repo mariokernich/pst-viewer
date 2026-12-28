@@ -80,6 +80,7 @@ private fun loadLicenses(resources: Resources): Pair<List<License>, List<License
         License("Jetpack Compose, AndroidX", "$APACHE · Google", apache),
         License("Material Symbols", "$APACHE · Google", apache),
         License("Kotlin, kotlinx.coroutines", "$APACHE · JetBrains", apache),
+        License("Google Play In-App Review", "Play Core Software Development Kit Terms of Service · Google", "https://developer.android.com/guide/playcore/license"),
         License("JNA (Java Native Access)", "$APACHE OR LGPL-2.1-or-later · $usedUnder", apache),
     )
     return app to crates

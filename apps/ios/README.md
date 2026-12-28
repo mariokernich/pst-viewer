@@ -13,7 +13,7 @@ The native SwiftUI app of PST Viewer: a strictly read-only viewer for Outlook da
 
 ## Requirements
 
-- Xcode 27 or newer (the app is built with the iOS 27 SDK and runs on iOS 17.0 or newer)
+- Xcode 27.1 or newer (needed for the iPhone Duo; the app runs on iOS 17.0 or newer)
 - For rebuilding the core: Rust via rustup with the targets `aarch64-apple-ios aarch64-apple-ios-sim x86_64-apple-ios` (see [`crates/core/README.md`](../../crates/core/README.md))
 
 ## Building
@@ -93,6 +93,7 @@ xcrun simctl io booted screenshot welcome.png
 
 - Free and open source (MIT), without in-app purchases, ads, accounts, analytics or crash reporting SDKs. Privacy nutrition label: **Data Not Collected**.
 - The only network access is loading remote images the user allows for a message; links open in the system browser. No entitlements beyond the defaults are needed, no usage descriptions are required.
+- The rating dialog comes from StoreKit (`requestReview`); the rules are in [store-release.md](../../docs/store-release.md#rating-dialog).
 - `ITSAppUsesNonExemptEncryption` is `NO` (`Config/Info.plist`); the app contains no encryption.
 - `PstViewer/PrivacyInfo.xcprivacy` declares no tracking and no collected data, plus the reasons for the required-reason APIs: user defaults (`CA92.1`), file metadata of user-picked files and container files (`3B52.1`, `C617.1`, used by the core) and elapsed-time measurement (`35F9.1`).
 - The app is a *Viewer* for its document types (`LSHandlerRank` *Alternate*) and opens files in place (`LSSupportsOpeningDocumentsInPlace`).

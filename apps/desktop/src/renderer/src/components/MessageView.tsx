@@ -101,7 +101,7 @@ function MessageHeader({ detail, terms }: { detail: MessageDetail; terms: readon
           </Badge>
         ))}
       </div>
-      <h1 className="selectable mt-2 text-[22px] leading-[1.25] font-bold tracking-tight break-words">
+      <h1 dir="auto" className="selectable mt-2 text-left text-[22px] leading-[1.25] font-bold tracking-tight break-words">
         {detail.subject ? <Highlight text={detail.subject} terms={terms} /> : <span className="text-fg-subtle italic">{t('noSubject')}</span>}
       </h1>
 
@@ -112,7 +112,7 @@ function MessageHeader({ detail, terms }: { detail: MessageDetail; terms: readon
             <div className="flex flex-wrap items-baseline gap-x-2">
               <Person person={{ name: detail.from.name, email: detail.from.email, type: 'to' }} terms={terms} strong />
               {detail.from.email && detail.from.email !== detail.from.name && (
-                <span className="selectable truncate text-[12.5px] text-fg-muted">
+                <span className="selectable min-w-0 text-[12.5px] wrap-anywhere text-fg-muted">
                   <Highlight text={detail.from.email} terms={terms} />
                 </span>
               )}
@@ -128,7 +128,7 @@ function MessageHeader({ detail, terms }: { detail: MessageDetail; terms: readon
             {detail.replyTo && detail.replyTo !== detail.from.name && (
               <div className="mt-1 flex gap-2 text-[12.5px]">
                 <span className="shrink-0 text-fg-muted">{t('replyTo')}</span>
-                <span className="selectable min-w-0 truncate">{detail.replyTo}</span>
+                <span className="selectable min-w-0 wrap-anywhere">{detail.replyTo}</span>
               </div>
             )}
           </div>
@@ -177,17 +177,16 @@ function RecipientLine({ label, people, terms }: { label: string; people: Recipi
       <div className="min-w-0 flex-1 leading-relaxed">
         {shown.map((p, i) => (
           <span key={`${p.email}-${i}`}>
-            <Person person={p} terms={terms} />
-            {i < shown.length - 1 && <span className="text-fg-subtle">, </span>}
+            <Person person={p} terms={terms} suffix={i < shown.length - 1 ? ',' : ''} />{' '}
           </span>
         ))}
         {hidden > 0 && (
-          <button type="button" onClick={() => setExpanded(true)} className="ml-1.5 font-medium text-accent hover:underline">
+          <button type="button" onClick={() => setExpanded(true)} className="font-medium text-accent hover:underline">
             {t('moreRecipients', { count: hidden })}
           </button>
         )}
         {expanded && people.length > COLLAPSED_RECIPIENTS && (
-          <button type="button" onClick={() => setExpanded(false)} className="ml-1.5 font-medium text-accent hover:underline">
+          <button type="button" onClick={() => setExpanded(false)} className="font-medium text-accent hover:underline">
             {t('showLess')}
           </button>
         )}
@@ -197,7 +196,7 @@ function RecipientLine({ label, people, terms }: { label: string; people: Recipi
 }
 
 /** A clickable person with shortcuts to search for their messages. */
-function Person({ person, terms, strong }: { person: Recipient; terms: readonly string[]; strong?: boolean }) {
+function Person({ person, terms, strong, suffix }: { person: Recipient; terms: readonly string[]; strong?: boolean; suffix?: string }) {
   const [open, setOpen] = useState(false)
   const anchor = useRef<HTMLButtonElement>(null)
   const label = person.name || person.email
@@ -242,9 +241,11 @@ function Person({ person, terms, strong }: { person: Recipient; terms: readonly 
         type="button"
         title={person.email || undefined}
         onClick={() => setOpen((o) => !o)}
-        className={clsx('rounded px-0.5 -mx-0.5 text-left hover:bg-hover', strong ? 'text-[14px] font-semibold' : 'text-fg')}
+        className={clsx('max-w-full rounded px-0.5 -mx-0.5 text-left wrap-anywhere hover:bg-hover', strong ? 'text-[14px] font-semibold' : 'text-fg')}
       >
         <Highlight text={label} terms={terms} />
+        {/* Inside the button, so that it follows a name that wraps. */}
+        {suffix && <span className="text-fg-subtle">{suffix}</span>}
       </button>
       <Menu open={open} onClose={() => setOpen(false)} anchor={anchor} items={items} placement="bottom-start" label={label} />
     </>

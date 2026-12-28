@@ -169,6 +169,14 @@ mark.pst-hl.pst-hl-current { background: #ff9f0a; box-shadow: 0 0 0 1px #ff9f0a;
 `
 
 /** Wraps matches of the folded terms in <mark> elements. Returns the marks. */
+export function clearHighlights(doc: Document): void {
+  doc.querySelectorAll('mark.pst-hl').forEach((mark) => {
+    const parent = mark.parentNode
+    mark.replaceWith(doc.createTextNode(mark.textContent ?? ''))
+    parent?.normalize()
+  })
+}
+
 export function highlightDocument(doc: Document, terms: readonly string[]): HTMLElement[] {
   if (terms.length === 0 || !doc.body) return []
   const walker = doc.createTreeWalker(doc.body, NodeFilter.SHOW_TEXT, {

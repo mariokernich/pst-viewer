@@ -94,7 +94,8 @@ private struct MessageList: View {
                                 Text(verbatim: Formatting.groupTitle(group.group))
                                 Spacer()
                                 Text(verbatim: Formatting.number(group.count))
-                                    .foregroundStyle(.secondary)
+                                    // The header is secondary already; the hierarchical style would fade it twice.
+                                    .foregroundStyle(Color(.secondaryLabel))
                                     .monospacedDigit()
                             }
                         }
@@ -210,6 +211,7 @@ private struct EmptyListView: View {
             } actions: {
                 if mailbox.scope == .folder, mailbox.folderId != nil {
                     Button("Search all folders") { mailbox.scope = .all }
+                        .foregroundStyle(Color(.systemBackground))
                         .buttonStyle(.borderedProminent)
                 }
                 if mailbox.activeFilterCount > 0 {

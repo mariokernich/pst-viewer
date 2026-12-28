@@ -50,6 +50,12 @@ final class AppModel {
         return nil
     }
 
+    /// True while the start screen has nothing going on: the moment to ask for a rating.
+    var isIdleOnWelcome: Bool {
+        guard case .welcome = screen else { return false }
+        return openFailure == nil && importKind == nil && !showsSettings
+    }
+
     var isOpening: Bool {
         if case .opening = screen { return true }
         return false
@@ -86,6 +92,7 @@ final class AppModel {
                     throw CoreError.Canceled
                 }
                 recents.record(url, store: info.store, replacing: recent)
+                ReviewPrompt.archiveDidOpen()
                 let mailbox = MailboxModel(connection: connection, info: info, access: access, toasts: toasts)
                 screen = .mailbox(mailbox)
                 mailbox.start()

@@ -28,6 +28,7 @@ struct MessageCards: View {
                     if !appointment.attendees.isEmpty {
                         InfoRow(symbol: "person.2", label: String(localized: "Attendees")) {
                             Text(verbatim: appointment.attendees)
+                                .withoutHyphenation()
                         }
                     }
                 }

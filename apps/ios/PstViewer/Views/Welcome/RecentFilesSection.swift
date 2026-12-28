@@ -139,13 +139,19 @@ private struct RecentFileRow: View {
                                 .background(Color.red.opacity(0.12), in: .capsule)
                         }
                     }
-                    Text(verbatim: details)
-                        .font(.footnote)
-                        .foregroundStyle(.secondary)
-                        .lineLimit(1)
+                    // The folder gives way, size and item count stay readable.
+                    HStack(spacing: 0) {
+                        Text(verbatim: file.location)
+                            .truncationMode(.middle)
+                        Text(verbatim: facts)
+                            .layoutPriority(1)
+                    }
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(1)
                     Text("opened \(Formatting.relative(file.lastOpened))")
                         .font(.caption)
-                        .foregroundStyle(.tertiary)
+                        .foregroundStyle(.secondary)
                 }
             }
             .opacity(isMissing ? 0.55 : 1)
@@ -157,8 +163,9 @@ private struct RecentFileRow: View {
         .accessibilityHint(Text("Opens the file"))
     }
 
-    private var details: String {
-        var parts = [file.location]
+    /// Size and item count, set apart from the folder in front.
+    private var facts: String {
+        var parts = [""]
         if !file.isFolder { parts.append(Formatting.size(file.size)) }
         if let count = file.itemCount { parts.append(String(localized: "\(Int(count)) items")) }
         return parts.joined(separator: " · ")

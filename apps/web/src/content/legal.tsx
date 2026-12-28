@@ -28,7 +28,7 @@ const owner = {
   phone: '+49 1511 0573779',
 }
 
-const lastUpdated = { de: 'Oktober 2026', en: 'October 2026' }
+const lastUpdated = { de: 'Dezember 2026', en: 'December 2026' }
 
 function Address({ country }: { country: string }) {
   return (
@@ -141,8 +141,18 @@ const legalDe: Record<LegalId, LegalPage> = {
           standardmäßig blockiert und nur geladen, wenn Sie es für eine Nachricht erlauben.
         </p>
         <p>
-          Laden Sie die App künftig über einen Store herunter (Mac App Store, Microsoft Store, App Store, Google Play),
-          gelten für den Download die Datenschutzbestimmungen des jeweiligen Store-Betreibers.
+          Die Desktop-Version aus den GitHub-Downloads sucht beim Start und danach alle sechs Stunden auf GitHub nach einer
+          neuen Version und lädt sie gegebenenfalls herunter. Dabei erhält GitHub technisch notwendige Verbindungsdaten
+          wie Ihre IP-Adresse und die Version der App, aber keine Inhalte Ihrer Dateien. Sie können die automatische
+          Suche im Menü der App abschalten („Automatisch nach Updates suchen“). Die Store-Versionen werden über den
+          jeweiligen Store aktualisiert.
+        </p>
+        <p>
+          Laden Sie die App über einen Store herunter (Mac App Store, App Store, Google Play), gelten für den Download die
+          Datenschutzbestimmungen des jeweiligen Store-Betreibers. Die Apps für iPhone, iPad und Android bitten nach
+          einiger Nutzung um eine Bewertung. Den Dialog zeigt der Store; geben Sie dort eine Bewertung ab, verarbeitet sie
+          der Store-Betreiber. Die App erfährt nicht, ob und wie Sie bewertet haben. Wann sie fragt, entscheidet sie
+          anhand von Zählern, die nur auf Ihrem Gerät gespeichert sind.
         </p>
         <h2>9. Ihre Rechte</h2>
         <p>
@@ -249,8 +259,16 @@ const legalEn: Record<LegalId, LegalPage> = {
           them for a message.
         </p>
         <p>
-          If you download the app from a store in the future (Mac App Store, Microsoft Store, App Store, Google Play),
-          the privacy policy of the respective store operator applies to that download.
+          The desktop version from the GitHub downloads checks GitHub for a new version at startup and every six hours
+          after that, and downloads it if there is one. GitHub receives technically necessary connection data such as
+          your IP address and the app version, but nothing from your files. You can turn the automatic check off in the
+          app’s menu (“Check for Updates Automatically”). The store versions are updated by the respective store.
+        </p>
+        <p>
+          If you download the app from a store (Mac App Store, App Store, Google Play), the privacy policy of the respective
+          store operator applies to that download. After some use, the apps for iPhone, iPad and Android ask for a rating.
+          The store shows the dialog; if you leave a rating there, the store operator processes it. The app does not learn
+          whether or how you rated it. It decides when to ask based on counters that are stored only on your device.
         </p>
         <h2>9. Your rights</h2>
         <p>

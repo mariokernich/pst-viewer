@@ -3,7 +3,7 @@ import { ImageOff } from 'lucide-react'
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
 import { bridge } from '@/api'
 import { t } from '@/i18n'
-import { highlightDocument, prepareHtml } from '@/lib/emailHtml'
+import { clearHighlights, highlightDocument, prepareHtml } from '@/lib/emailHtml'
 import { Highlight } from './Highlight'
 import { Button } from './ui/Button'
 
@@ -32,10 +32,15 @@ export function HtmlBody({ html, inlineImages, allowRemote, onAllowRemote, terms
     if (!iframe) return
     let observer: ResizeObserver | null = null
     const cleanups: (() => void)[] = []
+    const detach = (): void => {
+      observer?.disconnect()
+      cleanups.splice(0).forEach((fn) => fn())
+    }
 
     const onLoad = (): void => {
       const doc = iframe.contentDocument
       if (!doc?.documentElement) return
+      detach()
 
       const measure = (): void => {
         const h = Math.max(doc.documentElement.scrollHeight, doc.body?.scrollHeight ?? 0)
@@ -49,6 +54,7 @@ export function HtmlBody({ html, inlineImages, allowRemote, onAllowRemote, terms
         if (!img.complete) img.addEventListener('load', measure, { once: true })
       })
 
+      clearHighlights(doc)
       const marks = highlightDocument(doc, terms)
       if (marks.length > 0) {
         marks[0].classList.add('pst-hl-current')
@@ -97,10 +103,11 @@ export function HtmlBody({ html, inlineImages, allowRemote, onAllowRemote, terms
     }
 
     iframe.addEventListener('load', onLoad)
+    // The document does not load again when only the search terms change.
+    if (iframe.contentDocument?.URL === 'about:srcdoc' && iframe.contentDocument.readyState === 'complete') onLoad()
     return () => {
       iframe.removeEventListener('load', onLoad)
-      observer?.disconnect()
-      cleanups.forEach((fn) => fn())
+      detach()
       onHoverLink(null)
     }
   }, [prepared, terms, scrollContainer, onHoverLink])

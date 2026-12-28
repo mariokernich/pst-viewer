@@ -8,6 +8,7 @@ struct MessageHeaderView: View {
 
     @Environment(MailboxModel.self) private var mailbox
     @ScaledMetric(relativeTo: .body) private var avatarSize: CGFloat = 42
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
@@ -24,7 +25,11 @@ struct MessageHeaderView: View {
             .accessibilityAddTraits(.isHeader)
 
             if detail.kind != .appointment && detail.kind != .contact {
-                HStack(alignment: .top, spacing: 12) {
+                // The largest text sizes need the full width for the names.
+                let layout = typeSize.isAccessibilitySize
+                    ? AnyLayout(VStackLayout(alignment: .leading, spacing: 12))
+                    : AnyLayout(HStackLayout(alignment: .top, spacing: 12))
+                layout {
                     AvatarView(name: detail.from.name, email: detail.from.email, size: avatarSize)
                     VStack(alignment: .leading, spacing: 5) {
                         sender
@@ -53,10 +58,9 @@ struct MessageHeaderView: View {
             PersonMenu(name: detail.from.name, email: detail.from.email, terms: terms, isSender: true)
             if !detail.from.email.isEmpty, detail.from.email != detail.from.name, !detail.from.name.isEmpty {
                 Text(AttributedString(detail.from.email, highlighting: terms))
+                    .withoutHyphenation()
                     .font(.footnote)
                     .foregroundStyle(.secondary)
-                    .lineLimit(1)
-                    .truncationMode(.middle)
                     .textSelection(.enabled)
             }
             if let sender = detail.sender {

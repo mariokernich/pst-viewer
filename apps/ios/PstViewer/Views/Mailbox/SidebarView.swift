@@ -24,24 +24,31 @@ struct SidebarView: View {
         .listStyle(.sidebar)
         .navigationTitle(Text("Folders"))
         .toolbar {
-            ToolbarItem(placement: .topBarLeading) {
+            ToolbarItem(placement: .cancellationAction) {
                 Button("Close File", systemImage: "xmark") { app.closeArchive() }
             }
-            ToolbarItem(placement: .topBarTrailing) {
-                Menu("File Information", systemImage: "ellipsis") {
-                    Section(mailbox.store.fileName) {
-                        Button("Open Another File…", systemImage: "doc") { app.importKind = .file }
-                        Button("Open Folder…", systemImage: "folder") { app.importKind = .folder }
-                    }
-                    Section {
-                        Toggle("Show Empty Folders", systemImage: "eye", isOn: $mailbox.showsEmptyFolders)
-                        Button("Settings", systemImage: "gear") { app.showsSettings = true }
-                    }
-                    Section {
-                        Button("Close File", systemImage: "xmark") { app.closeArchive() }
-                    }
+            if #available(iOS 27.0, *) {
+                ToolbarOverflowMenu { fileActions }
+            } else {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Menu("File Information", systemImage: "ellipsis") { fileActions }
                 }
             }
+        }
+    }
+
+    @ViewBuilder private var fileActions: some View {
+        @Bindable var mailbox = mailbox
+        Section(mailbox.store.fileName) {
+            Button("Open Another File…", systemImage: "doc") { app.importKind = .file }
+            Button("Open Folder…", systemImage: "folder") { app.importKind = .folder }
+        }
+        Section {
+            Toggle("Show Empty Folders", systemImage: "eye", isOn: $mailbox.showsEmptyFolders)
+            Button("Settings", systemImage: "gear") { app.showsSettings = true }
+        }
+        Section {
+            Button("Close File", systemImage: "xmark") { app.closeArchive() }
         }
     }
 
@@ -76,6 +83,11 @@ private struct StoreCard: View {
                 }
                 .font(.caption)
                 .foregroundStyle(.secondary)
+                if let min = store.dateMin, let max = store.dateMax {
+                    Text(verbatim: "\(Formatting.shortDate(min)) – \(Formatting.shortDate(max))")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
                 if let percent = mailbox.indexPercent {
                     VStack(alignment: .leading, spacing: 3) {
                         ProgressView(value: Double(max(3, percent)), total: 100)
@@ -98,9 +110,6 @@ private struct StoreCard: View {
     private func summary(_ store: StoreInfo) -> String {
         var parts = [String(localized: "\(Int(store.itemCount)) items")]
         if store.format != .folder { parts.append(Formatting.size(store.fileSize)) }
-        if let min = store.dateMin, let max = store.dateMax {
-            parts.append("\(Formatting.shortDate(min)) – \(Formatting.shortDate(max))")
-        }
         return parts.joined(separator: " · ")
     }
 }

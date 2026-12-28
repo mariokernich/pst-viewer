@@ -117,7 +117,8 @@ fun MailboxSearchBar(
                 viewModel.setQuery(it, immediate = true)
                 collapse()
             },
-            placeholder = { Text(placeholder, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+            // The folder name gives way, not the "search" around it.
+            placeholder = { Text(placeholder, maxLines = 1, overflow = TextOverflow.MiddleEllipsis) },
             leadingIcon = {
                 when {
                     expanded -> ActionIcon(R.drawable.ic_arrow_back, stringResource(R.string.back), collapse)

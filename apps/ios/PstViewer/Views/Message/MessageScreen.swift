@@ -50,18 +50,24 @@ struct MessageScreen: View {
                     Button("Next message", systemImage: "chevron.down") { mailbox.moveSelection(by: 1) }
                         .disabled(!mailbox.canSelectNext)
                 }
+                .keptVisible()
             }
             if case let .loaded(detail) = phase {
-                ToolbarItemGroup(placement: sizeClass == .compact ? .bottomBar : .topBarTrailing) {
-                    if detail.hasHTMLContent, !detail.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-                        Picker("View", selection: $bodyMode) {
-                            Text("HTML").tag(BodyMode.html)
-                            Text("Text").tag(BodyMode.text)
-                        }
-                        .pickerStyle(.segmented)
-                        .fixedSize()
+                let hasBoth = detail.hasHTMLContent && !detail.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+                if hasBoth, sizeClass != .compact {
+                    if #available(iOS 26.0, *) { ToolbarSpacer(.fixed, placement: .topBarTrailing) }
+                    ToolbarItem(placement: .topBarTrailing) { bodyModePicker }
+                        .withoutSharedGlass()
+                    if #available(iOS 26.0, *) { ToolbarSpacer(.fixed, placement: .topBarTrailing) }
+                }
+                if sizeClass == .compact {
+                    if hasBoth {
+                        ToolbarItem(placement: .bottomBar) { bodyModePicker }
+                            .withoutSharedGlass()
                     }
-                    if sizeClass == .compact { Spacer() }
+                    ToolbarItem(placement: .bottomBar) { Spacer() }
+                }
+                ToolbarItemGroup(placement: sizeClass == .compact ? .bottomBar : .topBarTrailing) {
                     Button("Headers", systemImage: "chevron.left.forwardslash.chevron.right") {
                         mailbox.presentedHeaders = MessageHeaders(id: detail.messageRef, text: detail.headers)
                     }
@@ -82,13 +88,22 @@ struct MessageScreen: View {
         #endif
     }
 
+    private var bodyModePicker: some View {
+        Picker("View", selection: $bodyMode) {
+            Text("HTML").tag(BodyMode.html)
+            Text("Text").tag(BodyMode.text)
+        }
+        .pickerStyle(.segmented)
+        .fixedSize()
+    }
+
     private func content(_ detail: MessageDetail) -> some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
                 MessageHeaderView(detail: detail, terms: terms)
                     .padding(.horizontal, 20)
                 MessageCards(detail: detail)
-                    .padding(.horizontal, 16)
+                    .padding(.horizontal, 20)
                 AttachmentStrip(detail: detail, open: { open($0, of: detail) })
                 MessageBodyView(detail: detail, mode: bodyMode, terms: terms)
             }

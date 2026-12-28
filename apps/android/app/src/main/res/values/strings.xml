@@ -385,6 +385,11 @@
     <string name="language_english" translatable="false">English</string>
     <string name="clear_recent_files">Clear recent files</string>
     <string name="recent_files_cleared">Recent files cleared</string>
+    <string name="help_feedback">Help &amp; feedback</string>
+    <string name="website_help">Website and help</string>
+    <string name="source_code">Source code on GitHub</string>
+    <string name="report_problem">Report a problem</string>
+    <string name="rate_app">Rate PST Viewer</string>
     <string name="about">About PST Viewer</string>
     <string name="version">Version</string>
     <string name="core_version">Mail archive engine</string>

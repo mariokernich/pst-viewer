@@ -60,7 +60,11 @@ export function formatRange(start: number | null, end: number | null, allDay: bo
     return `${formatDate(start)} – ${formatDate(last)}`
   }
   if (!end) return formatFullDate(start)
-  if (startOfDay(new Date(start)) === startOfDay(new Date(end))) return `${formatFullDate(start)} – ${formatTime(end)}`
+  if (startOfDay(new Date(start)) === startOfDay(new Date(end))) {
+    // Not "um 10:00 – 11:00": the long format puts "um"/"at" before a single time only.
+    const day = dtf({ weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(start))
+    return `${day}, ${formatTime(start)}\u00a0– ${formatTime(end)}`
+  }
   return `${formatFullDate(start)} – ${formatFullDate(end)}`
 }
 
@@ -86,12 +90,15 @@ export function formatSize(bytes: number): string {
     value /= 1024
     unit++
   }
-  return new Intl.NumberFormat(locale(), {
+  const text = new Intl.NumberFormat(locale(), {
     style: 'unit',
     unit: SIZE_UNITS[unit],
-    unitDisplay: 'short',
+    // Written out for bytes: "796 bytes", where the short form is "796 byte" in English.
+    unitDisplay: unit === 0 ? 'long' : 'short',
     maximumFractionDigits: unit === 0 || value >= 100 ? 0 : 1
   }).format(value)
+  // The number and its unit stay on one line.
+  return text.replace(' ', '\u00a0')
 }
 
 export function formatNumber(value: number): string {

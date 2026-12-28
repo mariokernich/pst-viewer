@@ -16,10 +16,13 @@ export function Faq({ locale }: { locale: Locale }) {
           <SectionHeading id="faq-title" eyebrow={t.eyebrow} title={t.title} subtitle={t.subtitle} align="left" />
           <Link
             href={pathFor(locale, { page: 'doc', id: 'troubleshooting' })}
-            className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:underline"
+            className="mt-6 inline-block text-sm font-semibold text-accent hover:underline"
           >
-            {t.more}
-            <ArrowRight className="size-4" aria-hidden="true" />
+            {t.more.slice(0, t.more.lastIndexOf(' ') + 1)}
+            <span className="whitespace-nowrap">
+              {t.more.slice(t.more.lastIndexOf(' ') + 1)}
+              <ArrowRight className="ml-1.5 inline size-4 align-[-0.2em]" aria-hidden="true" />
+            </span>
           </Link>
         </div>
 

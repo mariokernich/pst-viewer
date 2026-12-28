@@ -36,8 +36,7 @@ function softwareApplication(locale: Locale) {
     image: absoluteUrl('/icon.svg'),
     inLanguage: locale,
     applicationCategory: 'UtilitiesApplication',
-    // TODO: add "iOS, iPadOS" once the iPhone & iPad app is released.
-    operatingSystem: 'macOS, Windows, Linux, Android',
+    operatingSystem: 'macOS, Windows, Linux, iOS, iPadOS, Android',
     softwareHelp: absoluteUrl(pathFor(locale, { page: 'docs' })),
     downloadUrl: github.releases,
     installUrl: absoluteUrl(pathFor(locale, { page: 'doc', id: 'installation' })),

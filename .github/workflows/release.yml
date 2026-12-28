@@ -11,6 +11,9 @@ on:
       tag:
         description: Rebuild and upload the downloads of an existing release (e.g. v1.0.0)
         required: false
+      store-version:
+        description: Only build the store versions of the selected branch as this version (e.g. 1.1.0), for a test before the release
+        required: false
 
 permissions:
   contents: write
@@ -22,6 +25,7 @@ concurrency:
 
 jobs:
   release-please:
+    if: inputs.store-version == ''
     runs-on: ubuntu-latest
     outputs:
       created: ${{ steps.release.outputs.release_created }}
@@ -44,16 +48,18 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          # Besides the downloads, the update files of the auto-updater
+          # (latest*.yml, the Mac ZIPs, the combined Windows installer that
+          # latest.yml points to, and the block maps for smaller updates).
           - os: macos-latest
             platform: --mac
-            files: apps/desktop/dist/*.dmg
+            files: apps/desktop/dist/*.dmg apps/desktop/dist/*.zip apps/desktop/dist/*.blockmap apps/desktop/dist/latest-mac.yml
           - os: windows-latest
             platform: --win
-            # Only the per-architecture installers, not the combined one.
-            files: apps/desktop/dist/*-x64-setup.exe apps/desktop/dist/*-arm64-setup.exe
+            files: apps/desktop/dist/*-setup.exe apps/desktop/dist/*.blockmap apps/desktop/dist/latest.yml
           - os: ubuntu-latest
             platform: --linux
-            files: apps/desktop/dist/*.AppImage apps/desktop/dist/*.deb
+            files: apps/desktop/dist/*.AppImage apps/desktop/dist/*.deb apps/desktop/dist/latest-linux.yml
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -115,19 +121,26 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: gh release upload "${{ needs.release-please.outputs.tag || inputs.tag }}" ${{ matrix.files }} --clobber
 
+  # The APK for the release and the bundle (AAB) for Google Play, which is an
+  # artifact of the run and is uploaded in the Play Console by hand.
   android:
     needs: release-please
-    if: needs.release-please.outputs.created == 'true' || inputs.tag != ''
+    if: ${{ !cancelled() && (needs.release-please.outputs.created == 'true' || inputs.tag != '' || inputs.store-version != '') }}
     runs-on: ubuntu-latest
     env:
       KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Set the version
+        if: inputs.store-version != ''
+        env:
+          VERSION: ${{ inputs.store-version }}
+        run: tools/set-version.sh "$VERSION"
       - name: Check signing key
         id: signing
         run: |
           if [ -z "$KEYSTORE_BASE64" ]; then
-            echo "::warning::ANDROID_KEYSTORE_BASE64 is not set, the APK is not built (see docs/release.md)."
+            echo "::warning::ANDROID_KEYSTORE_BASE64 is not set, the app is not built (see docs/release.md)."
             echo "enabled=false" >> "$GITHUB_OUTPUT"
           else
             echo "enabled=true" >> "$GITHUB_OUTPUT"
@@ -149,7 +162,7 @@ jobs:
         uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2.9.2
       - if: steps.signing.outputs.enabled == 'true'
         run: cargo install cargo-ndk --version 4.1.2 --locked
-      - name: Build the signed APK
+      - name: Build the signed APK and bundle
         if: steps.signing.outputs.enabled == 'true'
         working-directory: apps/android
         env:
@@ -160,10 +173,27 @@ jobs:
         run: |
           echo "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/release.jks"
           export PST_VIEWER_KEYSTORE="$RUNNER_TEMP/release.jks"
-          ./gradlew assembleRelease
+          ./gradlew testDebugUnitTest assembleRelease bundleRelease
+          "$GITHUB_WORKSPACE/tools/light-bundle.sh" app/build/outputs/bundle/release/app-release.aab "$RUNNER_TEMP/light"
+          rm "$PST_VIEWER_KEYSTORE"
           cp app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/PST-Viewer-android.apk"
-      - name: Upload to the release
+          cp app/build/outputs/bundle/release/app-release.aab "$RUNNER_TEMP/PST-Viewer-android.aab"
+      - name: Keep the bundle for Google Play
         if: steps.signing.outputs.enabled == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: google-play-bundle
+          path: ${{ runner.temp }}/PST-Viewer-android.aab
+          if-no-files-found: error
+      - name: Keep the light bundle and its crash report files
+        if: steps.signing.outputs.enabled == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: google-play-bundle-light
+          path: ${{ runner.temp }}/light
+          if-no-files-found: error
+      - name: Upload to the release
+        if: steps.signing.outputs.enabled == 'true' && inputs.store-version == ''
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh release upload "${{ needs.release-please.outputs.tag || inputs.tag }}" "$RUNNER_TEMP/PST-Viewer-android.apk" --clobber
@@ -173,8 +203,19 @@ jobs:
   # Store secrets from docs/release.md, otherwise the job is skipped.
   app-store:
     needs: release-please
-    if: needs.release-please.outputs.created == 'true' || inputs.tag != ''
-    runs-on: macos-latest
+    if: ${{ !cancelled() && (needs.release-please.outputs.created == 'true' || inputs.tag != '' || inputs.store-version != '') }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Built with Xcode 26 the app does not use the whole display of an
+          # iPhone Duo. Machines with this image can be scarce: rerun the job
+          # when it was "not acquired by Runner".
+          - platform: ios
+            os: xcode-27
+          - platform: mac
+            os: macos-latest
+    runs-on: ${{ matrix.os }}
     env:
       ASC_KEY: ${{ secrets.APP_STORE_CONNECT_API_KEY }}
       ASC_KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
@@ -194,6 +235,11 @@ jobs:
           fi
       - if: steps.secrets.outputs.enabled == 'true'
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Set the version
+        if: steps.secrets.outputs.enabled == 'true' && inputs.store-version != ''
+        env:
+          VERSION: ${{ inputs.store-version }}
+        run: tools/set-version.sh "$VERSION"
       - name: Select the newest Xcode
         if: steps.secrets.outputs.enabled == 'true'
         run: |
@@ -247,12 +293,9 @@ jobs:
 
           mkdir -p "$HOME/.appstoreconnect/private_keys"
           echo "$ASC_KEY" | base64 --decode > "$HOME/.appstoreconnect/private_keys/AuthKey_$ASC_KEY_ID.p8"
-      - name: iPhone and iPad
+      - name: Build and upload
         if: steps.secrets.outputs.enabled == 'true'
-        run: tools/app-store/upload.sh ios
-      - name: Mac App Store
-        if: steps.secrets.outputs.enabled == 'true' && !cancelled()
-        run: tools/app-store/upload.sh mac
+        run: tools/app-store/upload.sh ${{ matrix.platform }}
       - name: Clean up
         if: always() && steps.secrets.outputs.enabled == 'true'
         run: |
