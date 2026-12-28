@@ -17,7 +17,7 @@ if (!identityName || !publisher?.startsWith('CN=')) {
 }
 
 builder
-  .build({ projectDir: path.resolve(__dirname, '..'), win: ['appx'], x64: true, arm64: true, config: { appx: { identityName, publisher } } })
+  .build({ projectDir: path.resolve(__dirname, '..'), publish: 'never', win: ['appx'], x64: true, arm64: true, config: { appx: { identityName, publisher } } })
   .then((files) => console.log(files.join('\n')))
   .catch((err) => {
     console.error(err)
